@@ -1,0 +1,44 @@
+name: 編譯 Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: 編譯 APK
+        run: bash android-build/build.sh
+
+      - name: 保存 APK（Actions 頁面可下載）
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-ledger-apk
+          path: voice-ledger.apk
+
+      - name: 發布到 Releases（手機可直接下載）
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: 語音記帳 v1.0.${{ github.run_number }}
+          body: |
+            手機下載：點下面的 voice-ledger.apk 安裝。
+            第一次安裝時，手機會問是否允許「安裝不明來源的應用程式」，選允許即可。
+          files: voice-ledger.apk
+          make_latest: true

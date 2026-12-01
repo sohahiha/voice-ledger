@@ -43,3 +43,10 @@ npx cap sync
 ```
 app.js 已經寫好偵測這個外掛的程式碼（Capacitor 環境會自動改用原生語音辨識），但這部分還沒在實機上測試過。
 另外要在 AndroidManifest.xml 加上 `RECORD_AUDIO` 權限。
+
+## 下載 APK（自動編譯）
+每次把程式推到 `main`，GitHub Actions 會自動編譯 APK（設定在 `.github/workflows/android.yml`，編譯腳本是 `android-build/build.sh`），
+完成後放在專案的 **Releases** 頁面：https://github.com/sohahiha/voice-ledger/releases/latest
+
+- APK 版使用 Android 內建的語音辨識（@capacitor-community/speech-recognition 外掛）
+- `android-build/debug.keystore` 是固定的測試用簽章，讓新版可以直接覆蓋安裝；要上架 Google Play 時請改用自己的正式簽章

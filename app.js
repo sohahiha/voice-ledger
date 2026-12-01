@@ -232,22 +232,31 @@
     async start(h) {
       if (this.listening) return;
       const P = capSR();
-      if (P) { // APK（Capacitor）裡使用原生語音辨識
+      if (P) { // APK（Capacitor）裡使用 Android 內建語音辨識
+        let sub = null, last = '';
+        this._capAborted = false;
         try {
           const perm = P.checkPermissions ? await P.checkPermissions() : null;
           if (perm && perm.speechRecognition !== 'granted') {
             const r = await P.requestPermissions();
             if (r.speechRecognition !== 'granted') return h.onError('not-allowed');
           }
-          let last = '';
-          const subs = [];
-          subs.push(await P.addListener('partialResults', (d) => { last = (d.matches && d.matches[0]) || last; h.onPartial(last); }));
-          subs.push(await P.addListener('listeningState', (d) => {
-            if (d.status === 'stopped') { subs.forEach((s) => s.remove()); this.listening = false; h.onEnd(last); }
-          }));
+          sub = await P.addListener('partialResults', (d) => { last = (d.matches && d.matches[0]) || last; if (last) h.onPartial(last); });
           this.listening = true;
-          await P.start({ language: 'zh-TW', maxResults: 1, partialResults: true, popup: false });
-        } catch (e) { this.listening = false; h.onError(String(e && e.message || e)); }
+          // partialResults:false → start() 會等到整句辨識完才回傳
+          const res = await P.start({ language: 'zh-TW', maxResults: 1, partialResults: false, popup: false });
+          this.listening = false;
+          if (sub) sub.remove();
+          if (this._capAborted) return;
+          h.onEnd(((res && res.matches && res.matches[0]) || last || '').trim());
+        } catch (e) {
+          this.listening = false;
+          if (sub) sub.remove();
+          if (this._capAborted) return;
+          const m = String((e && e.message) || e);
+          h.onError(/permission/i.test(m) ? 'not-allowed' : /no match|no speech|speech timeout/i.test(m) ? 'no-speech'
+            : /network/i.test(m) ? 'network' : /busy/i.test(m) ? 'rate_limited' : m);
+        }
         return;
       }
       if (dict) { // claude.ai 預覽：平台聽寫
@@ -301,7 +310,7 @@
     },
     abort() {
       const P = capSR();
-      if (P) { try { P.stop(); } catch {} this.listening = false; return; }
+      if (P) { this._capAborted = true; try { P.stop(); } catch {} this.listening = false; return; }
       if (this._dictAbort) return this._dictAbort();
       if (this.rec) { try { this.rec.onend = null; this.rec.abort(); } catch {} this.rec = null; }
       this.listening = false;
