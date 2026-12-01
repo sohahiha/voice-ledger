@@ -1,0 +1,14 @@
+/* 星空宇宙：浪漫、夢幻、夜空。深紫星空背景、發光星球、金色數字 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+:root{color-scheme:dark;--surface:#0B0820;--surface-low:#16123A;--surface-container:#1C1747;--surface-high:#251F5A;--surface-highest:#30296E;--on-surface:#EEE9FF;--on-surface-variant:#A79FD6;--primary:#B79CFF;--on-primary:#1B0F4A;--primary-container:#FFD36E;--on-primary-container:#2A1A00;--secondary-container:#2E2670;--on-secondary-container:#E0D6FF;--tertiary-container:#2E2670;--on-tertiary-container:#FFD36E;--outline:#4E4690;--outline-variant:#2E2670}
+body,.sheet{font-family:'Noto Sans TC',sans-serif;background-color:#0B0820;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#fff,transparent),radial-gradient(1.2px 1.2px at 160px 60px,#FFE7A3,transparent),radial-gradient(1px 1px at 130px 180px,#fff,transparent),radial-gradient(1px 1px at 40px 160px,#C9B8FF,transparent),linear-gradient(180deg,#0B0820,#1B0F4A);background-size:200px 200px,200px 200px,200px 200px,200px 200px,200px 200px,100% 100%;background-attachment:fixed}
+.topbar{background:transparent}
+.card{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 20%,rgba(123,92,255,.6) 0,transparent 55%),linear-gradient(160deg,#2A1F6E,#16123A);border:1px solid #4E4690;border-radius:28px}
+.card>*{position:relative;z-index:1}
+.card::after{content:"";position:absolute;right:-28px;top:-28px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE7A3,#FF9F6E 60%,#C4527A);box-shadow:0 0 40px rgba(255,159,110,.5);pointer-events:none}
+.hero-amount{color:#FFD36E}
+.entry{background:rgba(28,23,71,.75)}
+.fab,.mic-big{background:radial-gradient(circle at 35% 35%,#FFE7A3,#FF9F6E 60%,#C4527A);color:#2A1A00}.fab{border-radius:50%}
+.mic-big.listening::before,.mic-big.listening::after{background:#FF9F6E}
+.bar-fill,.progress>i{background:linear-gradient(90deg,#7B5CFF,#FFD36E)}
+.nav{background:rgba(22,18,58,.92)}

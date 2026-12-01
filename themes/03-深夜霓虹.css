@@ -1,0 +1,12 @@
+/* 深夜霓虹：夜晚、科技感、會發光。深藍底＋青綠與桃紅霓虹 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+:root{color-scheme:dark;--surface:#0B0E1A;--surface-low:#121629;--surface-container:#161B33;--surface-high:#1E2442;--surface-highest:#283056;--on-surface:#E8ECFF;--on-surface-variant:#9AA3C7;--primary:#3DF5D0;--on-primary:#03201A;--primary-container:#FF3D9A;--on-primary-container:#fff;--secondary-container:#25305C;--on-secondary-container:#BFF8EC;--tertiary-container:#2A1840;--on-tertiary-container:#FF9BD0;--outline:#4A5380;--outline-variant:#283056;--inverse-primary:#0B8F78}
+body{font-family:'Noto Sans TC',sans-serif}
+.card{background:linear-gradient(145deg,#1B1F45,#2A1840);border:1px solid #3A3F7A;box-shadow:0 0 30px rgba(61,245,208,.15)}
+.hero-amount{color:#3DF5D0;text-shadow:0 0 18px rgba(61,245,208,.55);font-weight:900}
+.fab{box-shadow:0 0 24px rgba(255,61,154,.6)}
+.mic-big{background:#FF3D9A;color:#fff;box-shadow:0 0 40px rgba(255,61,154,.6)}
+.mic-big.listening::before,.mic-big.listening::after{background:#FF3D9A}
+.bar-fill,.progress>i{background:linear-gradient(90deg,#3DF5D0,#FF3D9A)}
+.answer{border:1px solid #FF3D9A;box-shadow:0 0 16px rgba(255,61,154,.3)}
+.entry .amt{color:#3DF5D0}

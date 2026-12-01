@@ -1,0 +1,26 @@
+/* 高對比大字：長輩友善、看得清楚。黑黃高對比、大字、大按鈕 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap');
+:root{--primary:#000;--on-primary:#FFE500;--primary-container:#FFE500;--on-primary-container:#000;--secondary-container:#FFE500;--on-secondary-container:#000;--tertiary-container:#FFE500;--on-tertiary-container:#000;--surface:#fff;--surface-low:#fff;--surface-container:#fff;--surface-high:#F0F0F0;--surface-highest:#DDD;--on-surface:#000;--on-surface-variant:#222;--outline:#000;--outline-variant:#000;--error:#C00}
+body{font-family:'Noto Sans TC',sans-serif;font-size:19px}
+.topbar h1{font-size:28px;font-weight:900}
+.card{border:3px solid #000;background:#FFE500;border-radius:16px}
+.hero-label{font-size:18px;font-weight:700;color:#000}.hero-sub{font-size:17px;color:#000}
+.hero-amount{font-size:54px;font-weight:900}
+.list{border:3px solid #000;border-radius:16px;gap:0}
+.entry{padding:16px;border-bottom:2px solid #000;background:#fff}
+.entry .title{font-size:19px;font-weight:700}.entry .meta{font-size:15px;color:#222}.entry .amt{font-size:20px;font-weight:900}
+.btn{min-height:56px;font-size:18px;border:3px solid #000}
+.btn.filled{background:#000;color:#FFE500}.btn.tonal{background:#fff;color:#000}
+.fab{width:84px;height:84px;background:#000;color:#FFE500;border-radius:24px}.fab svg{width:40px;height:40px}
+.nav{background:#fff;border-top:3px solid #000}.nav button{font-size:15px;color:#000}
+.nav button[aria-current="page"] .pill{background:#FFE500;border:2px solid #000}
+.chip{height:44px;font-size:17px;border:2px solid #000;color:#000}
+.search{border:3px solid #000;background:#fff}.search input{font-size:18px}
+.answer{border:3px solid #000}.answer .a{font-size:20px}
+.section-title h2{font-size:22px}.section-title span{font-size:16px;color:#000}
+.voice-prompt h2{font-size:32px;font-weight:900}.voice-prompt p{font-size:18px;color:#000}
+.mic-big{background:#000;color:#FFE500;width:160px;height:160px}
+.mic-big.listening::before,.mic-big.listening::after{background:#000}
+.bar-track{border:2px solid #000;height:16px}.bar-fill{background:#000}
+.stat{border:2px solid #000;background:#fff}.stat .v{font-size:24px}
+.progress{height:12px;border:2px solid #000}.progress>i{background:#000}

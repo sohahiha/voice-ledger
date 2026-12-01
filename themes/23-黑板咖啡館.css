@@ -1,0 +1,17 @@
+/* 黑板咖啡館：手寫菜單、溫暖小店。墨綠黑板、粉筆字、木框導覽列 */
+@import url('https://fonts.googleapis.com/css2?family=Iansui&display=swap');
+:root{color-scheme:dark;--surface:#2F3B32;--surface-low:#34423A;--surface-container:#3A4A40;--surface-high:#425447;--surface-highest:#4D6052;--on-surface:#F4F1E8;--on-surface-variant:#C9C6B8;--primary:#F4F1E8;--on-primary:#2F3B32;--primary-container:#F2C14E;--on-primary-container:#2F3B32;--secondary-container:#4D6052;--on-secondary-container:#F4F1E8;--tertiary-container:#3A4A40;--on-tertiary-container:#F2C14E;--outline:#C9C6B8;--outline-variant:#4D6052}
+body,.sheet{font-family:'Iansui',cursive;text-shadow:0 0 1px rgba(255,255,255,.35);background:#2F3B32 radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.07),transparent 50%);background-image:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.07),transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(255,255,255,.05),transparent 50%)}
+.topbar{background:transparent}
+.card{background:transparent;border:2px dashed rgba(244,241,232,.6);border-radius:12px}
+.hero-amount{color:#F2C14E;font-size:48px}
+.list{background:transparent;gap:0}.entry{background:transparent;border-bottom:1px dashed rgba(244,241,232,.35)}
+.entry .cat-dot{background:rgba(244,241,232,.12)}
+.btn.filled{background:#F4F1E8;color:#2F3B32;text-shadow:none}.btn.tonal{background:transparent;border:2px solid #F4F1E8;color:#F4F1E8}
+.fab,.mic-big{background:#F2C14E;color:#2F3B32}.fab{border-radius:50%}
+.mic-big.listening::before,.mic-big.listening::after{background:#F2C14E}
+.bar-track{background:rgba(244,241,232,.1)}.bar-fill{background:repeating-linear-gradient(-45deg,#F4F1E8 0 3px,transparent 3px 6px)}
+.answer{background:transparent;border:2px solid #F2C14E;color:#F2C14E}
+.search{background:rgba(244,241,232,.1)}.stat{background:transparent;border:1px dashed rgba(244,241,232,.4)}
+.nav{background:#7A4E2D;border-top:6px solid #5C3A21}.nav button{color:#F4E3C8}
+.nav button[aria-current="page"]{color:#fff}.nav button[aria-current="page"] .pill{background:#5C3A21;color:#F4E3C8}

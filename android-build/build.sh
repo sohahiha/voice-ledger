@@ -10,7 +10,7 @@ grep -q "APP_VERSION = '${VERSION_NAME}'" "$ROOT/app.js" || { echo "app.js 的 A
 
 rm -rf "$B" && mkdir -p "$B/www"
 cp "$ROOT"/{index.html,app.js,style.css,manifest.webmanifest,sw.js} "$B/www/"
-cp -r "$ROOT/icons" "$B/www/"
+cp -r "$ROOT/icons" "$ROOT/fonts" "$B/www/"
 cd "$B"
 
 cat > package.json <<'JSON'
@@ -18,7 +18,8 @@ cat > package.json <<'JSON'
 JSON
 npm install --no-audit --no-fund \
   @capacitor/core@7.6.11 @capacitor/cli@7.6.11 @capacitor/android@7.6.11 \
-  @capacitor-community/speech-recognition@7.0.1
+  @capacitor-community/speech-recognition@7.0.1 \
+  @capacitor/local-notifications@7.0.7
 
 cat > capacitor.config.json <<'JSON'
 {

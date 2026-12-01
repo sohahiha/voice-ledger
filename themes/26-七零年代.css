@@ -1,0 +1,17 @@
+/* 七零年代：復古、溫暖、嬉皮。芥末黃、橘、咖啡色彩虹條紋、圓體粗字 */
+@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&display=swap');
+:root{--primary:#D9582B;--on-primary:#FFF4E0;--primary-container:#F2B33D;--on-primary-container:#3A1F0B;--secondary-container:#F6DDB0;--on-secondary-container:#3A1F0B;--tertiary-container:#F2B33D;--on-tertiary-container:#3A1F0B;--surface:#FFF4E0;--surface-low:#FBEBD0;--surface-container:#F6E1BF;--surface-high:#F0D5AC;--surface-highest:#E8C898;--on-surface:#3A1F0B;--on-surface-variant:#7A5232;--outline:#C08A5A;--outline-variant:#E8C898}
+body{font-family:'Chiron GoRound TC',sans-serif}
+.topbar h1{font-weight:700;color:#D9582B}
+.card{position:relative;overflow:hidden;background:#FFF4E0;border:3px solid #3A1F0B;border-radius:28px;padding-top:48px}
+.card>*{position:relative}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:linear-gradient(#F2B33D 0 25%,#E8862A 25% 50%,#D9582B 50% 75%,#8B3A1E 75%)}
+.hero-amount{font-weight:700;color:#D9582B}
+.btn.filled{background:#D9582B}.btn.tonal{background:#F2B33D;color:#3A1F0B}
+.fab,.mic-big{background:#D9582B;color:#FFF4E0;border:3px solid #3A1F0B}.fab{border-radius:50%}
+.mic-big.listening::before,.mic-big.listening::after{background:#D9582B}
+.list{border:3px solid #3A1F0B;border-radius:24px;gap:0}.entry{background:#FFF4E0;border-bottom:2px solid #E8C898}
+.entry .cat-dot{background:#F2B33D}
+.bar-fill{background:linear-gradient(90deg,#F2B33D,#E8862A,#D9582B)}
+.nav{background:#3A1F0B}.nav button{color:#F6DDB0}
+.nav button[aria-current="page"]{color:#FFF4E0}.nav button[aria-current="page"] .pill{background:#D9582B;color:#FFF4E0}

@@ -1,0 +1,14 @@
+/* 水彩插畫：柔和、文藝、像繪本。暈開的水彩色塊背景、半透明卡片 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&display=swap');
+:root{--primary:#3F6E8C;--on-primary:#fff;--primary-container:#D7E8F0;--on-primary-container:#163447;--secondary-container:#F3E3EC;--on-secondary-container:#4A2238;--tertiary-container:#FFF0D1;--on-tertiary-container:#4A3500;--surface:#FFFDF9;--surface-low:#FBF7F1;--surface-container:#F6F0E8;--surface-high:#EFE7DC;--surface-highest:#E6DCCF;--on-surface:#34322F;--on-surface-variant:#7C766E;--outline:#C2B8AA;--outline-variant:#EFE7DC}
+body{font-family:'Noto Serif TC',serif;background:#FFFDF9}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(126,178,214,.4),transparent) 5% 0%/65% 40% no-repeat,radial-gradient(closest-side,rgba(240,166,196,.36),transparent) 100% 45%/60% 40% no-repeat,radial-gradient(closest-side,rgba(255,206,120,.34),transparent) 15% 100%/65% 40% no-repeat;filter:blur(16px)}
+.topbar{background:transparent}.sheet{background:rgba(255,253,249,.94)}
+.card{background:rgba(255,255,255,.55);border-radius:30px 26px 34px 24px;box-shadow:0 0 0 1px rgba(63,110,140,.15)}
+.hero-amount{font-weight:400}
+.list{border-radius:24px}.entry{background:rgba(255,255,255,.62)}
+.fab,.mic-big{background:radial-gradient(circle at 30% 30%,#7EB2D6,#3F6E8C);color:#fff}
+.fab{border-radius:46% 54% 50% 50%/52% 46% 54% 48%}
+.mic-big.listening::before,.mic-big.listening::after{background:#7EB2D6}
+.bar-fill,.progress>i{background:linear-gradient(90deg,rgba(126,178,214,.95),rgba(240,166,196,.95))}
+.nav{background:rgba(255,253,249,.86)}

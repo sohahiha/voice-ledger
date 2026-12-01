@@ -3,8 +3,18 @@
   'use strict';
 
   /* ================= 版本與更新紀錄 ================= */
-  const APP_VERSION = '1.1.3';
+  const APP_VERSION = '1.2.0';
   const CHANGELOG = [
+    { v: '1.2.0', date: '2026-12-01', items: [
+      '全新「漫畫格」風格：網點背景、粗黑框、漫畫對話框答案、爆炸字金額',
+      '新增「帳單」分類（水電瓦斯、電話費、信用卡、保險、訂閱…）',
+      '可以自己新增分類：選圖示、取名字、設定語音關鍵字（設定 → 分類與分類預算）',
+      '分類預算：每個分類可設每月預算，用到 80% 和超支時會提醒，首頁與統計也會顯示',
+      '固定支出（自動記帳）：例如每月 5 號房租，到期自動記一筆，可隨時暫停或刪除',
+      '每天提醒記帳：到設定打開後，每天指定時間跳出通知（APK 版）',
+      '在紀錄上長按，會出現刪除按鈕（可復原）',
+      '修正：清單最底下一筆不會再被麥克風按鈕蓋住；提示訊息出現時麥克風按鈕會往上讓位',
+    ] },
     { v: '1.1.3', date: '2026-12-01', items: [
       '用語音查詢指定日期的消費：說「11月29號花了多少」「我在11月29號的消費多少」，直接跳到那天的紀錄並說出總金額',
       '支援更多說法：國字日期（十一月二十九號）、「上個月29號」「這個月1號」「上禮拜三」',
@@ -33,7 +43,7 @@
   const SKEY = 'voiceLedger.settings.v1';
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } };
   let entries = load(KEY, []);
-  let settings = Object.assign({ budget: 0, speakAnswer: true }, load(SKEY, {}));
+  let settings = Object.assign({ budget: 0, speakAnswer: true, customCats: [], catBudgets: {}, recurring: [], reminder: { on: false, time: '21:00' } }, load(SKEY, {}));
   const persist = () => {
     try { localStorage.setItem(KEY, JSON.stringify(entries)); localStorage.setItem(SKEY, JSON.stringify(settings)); }
     catch { toast('儲存失敗：手機空間不足或瀏覽器禁止儲存'); }
@@ -41,16 +51,24 @@
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
   /* ================= 分類 ================= */
-  const CATS = [
+  const BASE_CATS = [
     { key: '餐飲', emoji: '🍜', words: ['早餐','午餐','晚餐','宵夜','早午餐','下午茶','點心','便當','飯','麵','粥','湯','水餃','餃子','鍋貼','火鍋','燒烤','烤肉','披薩','漢堡','麥當勞','肯德基','摩斯','星巴克','路易莎','咖啡','拿鐵','美式','茶','奶茶','紅茶','綠茶','飲料','手搖','珍奶','珍珠奶茶','果汁','可樂','啤酒','酒','蛋餅','吐司','三明治','壽司','拉麵','牛肉麵','雞排','滷味','鹹酥雞','甜點','蛋糕','麵包','水果','餐','外送','uber eats','foodpanda','吃','喝','小吃','自助餐','炒飯','滷肉飯','雞腿','排骨','豆漿','饅頭','冰'] },
     { key: '交通', emoji: '🚇', words: ['捷運','公車','客運','計程車','小黃','uber','高鐵','台鐵','火車','加油','油錢','停車','停車費','機票','船票','youbike','悠遊卡','一卡通','etc','過路費','車資','車票','交通','機車','汽車','保養'] },
     { key: '購物', emoji: '🛍️', words: ['買','衣服','褲子','外套','鞋','包包','全聯','家樂福','好市多','超市','蝦皮','momo','網購','7-11','小七','全家','萊爾富','便利商店','寶雅','屈臣氏','手機殼','耳機','化妝品','保養品','日用品','衛生紙','洗髮精','沐浴乳','牙膏','電器','禮物'] },
-    { key: '娛樂', emoji: '🎬', words: ['電影','遊戲','ktv','唱歌','演唱會','展覽','門票','netflix','spotify','youtube','訂閱','旅遊','住宿','飯店','民宿','健身','健身房','運動','球','玩','夾娃娃'] },
-    { key: '居家', emoji: '🏠', words: ['房租','租金','水費','電費','瓦斯','網路','電話費','手機費','管理費','家具','修理','清潔'] },
+    { key: '娛樂', emoji: '🎬', words: ['電影','遊戲','ktv','唱歌','演唱會','展覽','門票','netflix','spotify','youtube','旅遊','住宿','飯店','民宿','健身','健身房','運動','球','玩','夾娃娃'] },
+    { key: '帳單', emoji: '🧾', words: ['帳單','繳費','水費','電費','瓦斯','瓦斯費','網路費','網路','電話費','手機費','電信','管理費','信用卡','卡費','保險','保費','訂閱','月費','年費','第四台','稅'] },
+    { key: '居家', emoji: '🏠', words: ['房租','租金','家具','修理','清潔','家電','裝潢'] },
     { key: '醫療', emoji: '💊', words: ['看醫生','掛號','診所','醫院','藥','藥局','牙醫','健保','看病','口罩'] },
     { key: '學習', emoji: '📚', words: ['書','課','補習','學費','文具','課程','講座','考試'] },
     { key: '其他', emoji: '📦', words: [] },
   ];
+  const EMOJIS = ['🐶','🐱','👶','🎁','💄','💇','🏋️','⚽','🎮','🎵','✈️','🏨','⛽','🚗','🛵','🍺','☕','🧋','🍱','🍰','🌱','💡','📱','💻','🎓','💼','💰','🙏','❤️','⭐'];
+  let CATS = [];
+  function buildCats() {
+    const other = BASE_CATS[BASE_CATS.length - 1];
+    CATS = [...BASE_CATS.slice(0, -1), ...(settings.customCats || []).map((c) => ({ ...c, custom: true })), other];
+  }
+  buildCats();
   const catOf = (key) => CATS.find((c) => c.key === key) || CATS[CATS.length - 1];
   function guessCategory(text) {
     const t = text.toLowerCase();
@@ -400,20 +418,35 @@
   const inRange = (e, from, to) => e.date >= from && e.date <= to;
   const sortDesc = (a, b) => (b.date + b.time).localeCompare(a.date + a.time);
   const sum = (arr) => arr.reduce((s, e) => s + Number(e.amount || 0), 0);
+  const monthKey = (ds) => ds.slice(0, 7);
+  /** 某分類在某月（YYYY-MM）的花費與預算狀態 */
+  function catBudgetStatus(cat, ym) {
+    const budget = Number((settings.catBudgets || {})[cat] || 0);
+    if (!budget) return null;
+    const spent = sum(entries.filter((e) => e.category === cat && monthKey(e.date) === ym));
+    return { budget, spent, left: budget - spent, pct: spent / budget };
+  }
 
   function entryRow(e, showDate) {
     const c = catOf(e.category);
-    return `<button class="entry" data-act="edit" data-id="${e.id}">
+    return `<div class="entry-wrap" data-id="${e.id}"><button class="entry" data-act="edit" data-id="${e.id}">
       <span class="cat-dot" aria-hidden="true">${c.emoji}</span>
       <span class="main"><span class="title">${esc(e.item)}</span>
-      <span class="meta">${showDate ? esc(dayLabel(e.date)) + '・' : ''}${esc(e.time)}・${esc(c.key)}</span></span>
-      <span class="amt num">${money(e.amount)}</span></button>`;
+      <span class="meta">${showDate ? esc(dayLabel(e.date)) + '・' : ''}${esc(e.time)}・${esc(e.category)}${e.auto ? '・自動' : ''}</span></span>
+      <span class="amt num">${money(e.amount)}</span></button>
+      <button class="entry-del" data-act="quickdel" data-id="${e.id}" tabindex="-1" aria-label="刪除「${esc(e.item)}」">${ic('trash')}刪除</button></div>`;
   }
 
   function renderNav() {
     const items = [['home', '首頁', 'home'], ['records', '紀錄', 'cal'], ['stats', '統計', 'chart'], ['settings', '設定', 'gear']];
     $nav.innerHTML = `<div class="nav-inner">${items.map(([k, l, i]) =>
       `<button data-act="tab" data-tab="${k}" ${tab === k ? 'aria-current="page"' : ''}><span class="pill">${ic(i)}</span>${l}</button>`).join('')}</div>`;
+  }
+
+  function catAlertsHtml(ym) {
+    const alerts = CATS.map((c) => [c, catBudgetStatus(c.key, ym)]).filter(([, st]) => st && st.pct >= 0.8);
+    if (!alerts.length) return '';
+    return `<div class="cat-alerts">${alerts.map(([c, st]) => `<button class="alert-chip ${st.left < 0 ? 'over' : ''}" data-act="catdetail" data-cat="${esc(c.key)}">${c.emoji} ${esc(c.key)} ${st.left < 0 ? `超支 ${money(-st.left)}` : `剩 ${money(st.left)}`}</button>`).join('')}</div>`;
   }
 
   function renderHome() {
@@ -435,6 +468,7 @@
           <div class="hero-label">${t0.getMonth() + 1} 月已花費</div>
           <div class="hero-amount num">${money(mTotal)}</div>
           ${budgetHtml}
+          ${catAlertsHtml(ymd(t0).slice(0, 7))}
           <div class="btn-row">
             <button class="btn filled grow" data-act="voice">${ic('mic')}語音記帳</button>
             <button class="btn tonal grow" data-act="tab" data-tab="records">${ic('cal')}查看紀錄</button>
@@ -506,8 +540,10 @@
     const total = sum(list);
     const byCat = {};
     list.forEach((e) => (byCat[e.category] = (byCat[e.category] || 0) + Number(e.amount)));
+    const ymS = ymd(ms).slice(0, 7);
+    Object.keys(settings.catBudgets || {}).forEach((k) => { if (settings.catBudgets[k] > 0 && !(k in byCat)) byCat[k] = 0; });
     const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
-    const max = cats.length ? cats[0][1] : 1;
+    const max = cats.length ? Math.max(1, cats[0][1]) : 1;
     const days = (ms.getFullYear() === t0.getFullYear() && ms.getMonth() === t0.getMonth()) ? t0.getDate() : me.getDate();
     const byDay = {};
     list.forEach((e) => (byDay[e.date] = (byDay[e.date] || 0) + Number(e.amount)));
@@ -532,10 +568,12 @@
         </div>
         <div class="section-title"><h2>分類</h2><span>點分類看明細</span></div>
         ${cats.length ? `<div class="bars" role="list">${cats.map(([k, v]) => `
-          <button class="bar-row" role="listitem" data-act="catdetail" data-cat="${esc(k)}" style="all:unset;display:block;cursor:pointer" aria-label="${esc(k)} ${money(v)}，佔 ${Math.round((v / total) * 100)}%">
-            <div class="top"><span>${catOf(k).emoji} ${esc(k)}</span><span class="v num">${money(v)}<span class="p">${Math.round((v / total) * 100)}%</span></span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${(v / max) * 100}%"></div></div>
-          </button>`).join('')}</div>` : `<div class="empty"><div class="big">📊</div>這個月還沒有紀錄</div>`}
+          ${(() => { const st = catBudgetStatus(k, ymS); const pct = total ? Math.round((v / total) * 100) : 0; return `
+          <button class="bar-row ${st && st.left < 0 ? 'over' : ''}" role="listitem" data-act="catdetail" data-cat="${esc(k)}" aria-label="${esc(k)} ${money(v)}，佔 ${pct}%${st ? `，預算 ${money(st.budget)}` : ''}">
+            <div class="top"><span>${catOf(k).emoji} ${esc(k)}</span><span class="v num">${money(v)}<span class="p">${pct}%</span></span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${max ? (v / max) * 100 : 0}%"></div></div>
+            ${st ? `<div class="budget-line num">${st.left >= 0 ? `預算 ${money(st.budget)}・剩 ${money(st.left)}` : `⚠️ 預算 ${money(st.budget)}・超支 ${money(-st.left)}`}</div>` : ''}
+          </button>`; })()}`).join('')}</div>` : `<div class="empty"><div class="big">📊</div>這個月還沒有紀錄</div>`}
       </div>`;
   }
 
@@ -546,9 +584,19 @@
       <div class="page">
         <div class="group">
           <label class="setting"><span class="main"><span class="k">每月預算</span><br><span class="d">首頁會顯示剩多少、每天可以花多少</span></span>
-            <input type="number" inputmode="numeric" min="0" step="100" data-act="budget" value="${settings.budget || ''}" placeholder="例如 20000" style="width:120px;height:44px;border-radius:12px;border:1px solid var(--outline);background:transparent;padding:0 10px;text-align:right"></label>
+            <input type="number" inputmode="numeric" min="0" step="100" data-act="budget" value="${settings.budget || ''}" placeholder="例如 20000" class="mini-input"></label>
           <label class="setting"><span class="main"><span class="k">查詢時用語音唸出答案</span><br><span class="d">例如「昨天總共花了 1,250 元」</span></span>
             <input type="checkbox" data-act="speak" ${settings.speakAnswer ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--primary)"></label>
+        </div>
+        <div class="group">
+          <button class="setting" style="border:0;text-align:left" data-act="opencats"><span class="main"><span class="k">分類與分類預算</span><br><span class="d">新增分類、設定每個分類的每月預算</span></span>${ic('right')}</button>
+          <button class="setting" style="border:0;text-align:left" data-act="openrules"><span class="main"><span class="k">固定支出（自動記帳）</span><br><span class="d">${(settings.recurring || []).filter((r) => r.on).length ? `已設定 ${(settings.recurring || []).filter((r) => r.on).length} 項，每月自動記一筆` : '房租、訂閱等，每月自動記一筆'}</span></span>${ic('right')}</button>
+        </div>
+        <div class="group">
+          <label class="setting"><span class="main"><span class="k">每天提醒記帳</span><br><span class="d">${capLN() ? '打開後，每天在指定時間跳出通知' : '需要安裝 APK 版才能在 App 關閉時提醒'}</span></span>
+            <input type="checkbox" data-act="reminder" ${settings.reminder.on ? 'checked' : ''} ${capLN() ? '' : 'disabled'} style="width:22px;height:22px;accent-color:var(--primary)"></label>
+          ${settings.reminder.on && capLN() ? `<label class="setting"><span class="main"><span class="k">提醒時間</span></span>
+            <input type="time" data-act="remtime" value="${esc(settings.reminder.time)}" class="mini-input"></label>` : ''}
         </div>
         <div class="group">
           <div class="setting"><span class="main"><span class="k">語音辨識</span><br><span class="d">${sup ? '這個環境可以使用語音記帳' : '這個環境不支援，請用 Chrome 開啟，或用鍵盤的語音輸入'}</span></span>
@@ -591,7 +639,7 @@
   function renderOverlay() {
     if (!overlay) { $ov.innerHTML = ''; document.body.style.overflow = ''; return; }
     document.body.style.overflow = 'hidden';
-    if (overlay.type === 'voice') renderVoice(); else if (overlay.type === 'changelog') renderChangelog(); else renderConfirm();
+    ({ voice: renderVoice, changelog: renderChangelog, cats: renderCatsPanel, rules: renderRulesPanel, confirm: renderConfirm })[overlay.type]();
   }
 
   function renderVoice() {
@@ -667,6 +715,57 @@
       </div></div></div>`;
   }
 
+  function renderCatsPanel() {
+    const o = overlay;
+    const ym = ymd(today()).slice(0, 7);
+    $ov.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="分類與分類預算"><div class="sheet-inner">
+      <header class="topbar with-back"><button class="icon-btn" data-act="close" aria-label="返回">${ic('back')}</button><h1>分類與預算</h1></header>
+      <div class="body">
+        <p class="hint">每個分類都可以設定每月預算，用到 80% 和超過時會提醒你。空白就是不設預算。</p>
+        <div class="group">
+          ${CATS.map((c) => { const st = catBudgetStatus(c.key, ym); return `<div class="setting cat-row">
+            <span class="cat-dot" aria-hidden="true">${c.emoji}</span>
+            <span class="main"><span class="k">${esc(c.key)}</span>${c.custom ? '<span class="tag">自訂</span>' : ''}<br><span class="d num">${st ? `本月 ${money(st.spent)} / ${money(st.budget)}` : '本月 ' + money(sum(entries.filter((e) => e.category === c.key && monthKey(e.date) === ym)))}</span></span>
+            <input type="number" inputmode="numeric" min="0" step="100" class="mini-input" data-act="catbudget" data-cat="${esc(c.key)}" value="${(settings.catBudgets || {})[c.key] || ''}" placeholder="預算" aria-label="${esc(c.key)}每月預算">
+            ${c.custom ? `<button class="icon-btn" data-act="delcat" data-cat="${esc(c.key)}" aria-label="刪除分類${esc(c.key)}">${ic('trash')}</button>` : ''}
+          </div>`; }).join('')}
+        </div>
+        <h2 class="panel-h">新增分類</h2>
+        <form class="add-form" data-act="addcat">
+          <div class="emoji-grid" role="radiogroup" aria-label="選擇圖示">${EMOJIS.map((em) => `<button type="button" class="emoji-btn" role="radio" data-act="pickemoji" data-emoji="${em}" aria-checked="${o.emoji === em}" aria-pressed="${o.emoji === em}">${em}</button>`).join('')}</div>
+          <div class="field"><label for="c-name">分類名稱</label><input id="c-name" name="name" maxlength="6" required placeholder="例如：寵物"></div>
+          <div class="field"><label for="c-words">語音關鍵字（用逗號分開，可不填）</label><input id="c-words" name="words" placeholder="例如：飼料, 貓砂, 獸醫"></div>
+          <button class="btn filled" style="margin-top:16px;width:100%">${ic('check')}新增分類</button>
+        </form>
+      </div></div></div>`;
+  }
+
+  function renderRulesPanel() {
+    const rules = settings.recurring || [];
+    $ov.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="固定支出"><div class="sheet-inner">
+      <header class="topbar with-back"><button class="icon-btn" data-act="close" aria-label="返回">${ic('back')}</button><h1>固定支出</h1></header>
+      <div class="body">
+        <p class="hint">設定好之後，每個月到了那一天，打開 App 就會自動幫你記一筆。從設定之後的下一個扣款日開始。</p>
+        ${rules.length ? `<div class="group">${rules.map((r) => `<div class="setting rule-row">
+          <span class="cat-dot" aria-hidden="true">${catOf(r.category).emoji}</span>
+          <span class="main"><span class="k">${esc(r.item)}</span><br><span class="d num">每月 ${r.day} 號・${money(r.amount)}・${esc(r.category)}</span></span>
+          <input type="checkbox" data-act="ruleon" data-id="${r.id}" ${r.on ? 'checked' : ''} aria-label="啟用${esc(r.item)}" style="width:22px;height:22px;accent-color:var(--primary)">
+          <button class="icon-btn" data-act="delrule" data-id="${r.id}" aria-label="刪除${esc(r.item)}">${ic('trash')}</button>
+        </div>`).join('')}</div>` : `<div class="empty"><div class="big">🔁</div>還沒有固定支出</div>`}
+        <h2 class="panel-h">新增固定支出</h2>
+        <form class="add-form" data-act="addrule">
+          <div class="field"><label for="r-item">項目</label><input id="r-item" name="item" required maxlength="20" placeholder="例如：房租"></div>
+          <div class="field-row">
+            <div class="field"><label for="r-amt">金額（NT$）</label><input id="r-amt" name="amount" type="number" inputmode="numeric" min="1" required placeholder="8000"></div>
+            <div class="field"><label for="r-day">每月幾號</label><input id="r-day" name="day" type="number" inputmode="numeric" min="1" max="31" required value="5"></div>
+          </div>
+          <div class="cat-label">分類</div>
+          <div class="cats">${CATS.map((c) => `<label class="chip radio-chip"><input type="radio" name="category" value="${esc(c.key)}" ${c.key === '帳單' ? 'checked' : ''}>${c.emoji} ${esc(c.key)}</label>`).join('')}</div>
+          <button class="btn filled" style="margin-top:16px;width:100%">${ic('check')}新增固定支出</button>
+        </form>
+      </div></div></div>`;
+  }
+
   function renderConfirm() {
     const { draft: d, editId } = overlay;
     const t0 = ymd(today());
@@ -705,11 +804,67 @@
 
   /* ================= 事件 ================= */
   let lastDeleted = null;
+  let suppressClick = false;
+  const disarm = () => document.querySelectorAll('.entry-wrap.armed').forEach((w) => w.classList.remove('armed'));
+  function deleteEntry(id) {
+    const idx = entries.findIndex((x) => x.id === id);
+    if (idx < 0) return;
+    const gone = entries.splice(idx, 1)[0];
+    persist(); render();
+    toast(`已刪除「${gone.item}」`, '復原', () => { entries.push(gone); persist(); render(); });
+  }
+
+  // 長按紀錄 → 出現刪除按鈕
+  let pressTimer = null, pressStart = null;
+  document.addEventListener('pointerdown', (ev) => {
+    const row = ev.target.closest('.entry');
+    if (!ev.target.closest('.entry-del')) { if (!row || !row.parentElement.classList.contains('armed')) disarm(); }
+    if (!row) return;
+    pressStart = { x: ev.clientX, y: ev.clientY };
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(() => {
+      disarm();
+      row.parentElement.classList.add('armed');
+      suppressClick = true;
+      try { navigator.vibrate && navigator.vibrate(25); } catch {}
+    }, 500);
+  });
+  const cancelPress = () => clearTimeout(pressTimer);
+  document.addEventListener('pointerup', cancelPress);
+  document.addEventListener('pointercancel', cancelPress);
+  document.addEventListener('pointermove', (ev) => { if (pressStart && Math.hypot(ev.clientX - pressStart.x, ev.clientY - pressStart.y) > 10) cancelPress(); });
+  document.addEventListener('contextmenu', (ev) => { if (ev.target.closest('.entry')) ev.preventDefault(); });
+
   document.addEventListener('click', (ev) => {
     const el = ev.target.closest('[data-act]');
+    if (suppressClick) { suppressClick = false; if (el && el.dataset.act === 'edit') { ev.preventDefault(); return; } }
     if (!el) return;
     const act = el.dataset.act;
     switch (act) {
+      case 'quickdel': deleteEntry(el.dataset.id); break;
+      case 'opencats': openOverlay({ type: 'cats', emoji: EMOJIS[0] }); break;
+      case 'openrules': openOverlay({ type: 'rules' }); break;
+      case 'pickemoji': {
+        const f = document.querySelector('form[data-act="addcat"]');
+        const keep = f ? { name: f.name.value, words: f.words.value } : null;
+        overlay.emoji = el.dataset.emoji; renderCatsPanel();
+        if (keep) { const g = document.querySelector('form[data-act="addcat"]'); g.name.value = keep.name; g.words.value = keep.words; }
+        break;
+      }
+      case 'delcat': {
+        const key = el.dataset.cat;
+        settings.customCats = (settings.customCats || []).filter((c) => c.key !== key);
+        delete settings.catBudgets[key];
+        buildCats(); persist(); renderCatsPanel();
+        toast(`已刪除分類「${key}」，原本的紀錄會保留`);
+        break;
+      }
+      case 'delrule': {
+        const r = (settings.recurring || []).find((x) => x.id === el.dataset.id);
+        settings.recurring = settings.recurring.filter((x) => x.id !== el.dataset.id);
+        persist(); renderRulesPanel(); if (r) toast(`已刪除固定支出「${r.item}」`);
+        break;
+      }
       case 'tab': tab = el.dataset.tab; if (tab === 'records') rec.answer = null; render(); window.scrollTo(0, 0); break;
       case 'voice': openOverlay({ type: 'voice' }); if (speech.supported()) startListening(); break;
       case 'mic': if (overlay.listening) { speech.stop(); overlay.status = '辨識中…'; renderVoice(); } else startListening(); break;
@@ -722,10 +877,8 @@
         break;
       }
       case 'delete': {
-        const id = overlay.editId, idx = entries.findIndex((x) => x.id === id);
-        if (idx >= 0) { lastDeleted = entries[idx]; entries.splice(idx, 1); persist(); }
-        closeOverlay(); render();
-        toast(`已刪除「${lastDeleted.item}」`, '復原', () => { entries.push(lastDeleted); persist(); render(); });
+        const id = overlay.editId;
+        closeOverlay(); deleteEntry(id);
         break;
       }
       case 'range': rec = { from: el.dataset.from, to: el.dataset.to, label: el.dataset.label, kind: el.dataset.kind, cat: null, search: '', answer: null }; render(); break;
@@ -765,6 +918,25 @@
       if (!t) { rec.search = ''; render(); return; }
       const q = parseQuery(t) || (/(今天|昨天|前天|週|周|禮拜|星期|月|號|日)/.test(t) ? parseQuery(t + '花多少') : null);
       if (q) runQuery(q); else { rec = { ...rec, search: t, answer: null }; render(); }
+    } else if (f.dataset.act === 'addcat') {
+      const name = f.name.value.trim().replace(/[<>"'&]/g, '');
+      if (!name) return;
+      if (CATS.some((c) => c.key === name)) { toast(`已經有「${name}」這個分類了`); return; }
+      const words = f.words.value.split(/[,，、\s]+/).map((w) => w.trim().toLowerCase()).filter(Boolean);
+      settings.customCats = [...(settings.customCats || []), { key: name, emoji: overlay.emoji || EMOJIS[0], words: [name.toLowerCase(), ...words] }];
+      buildCats(); persist(); overlay.emoji = EMOJIS[0]; renderCatsPanel();
+      toast(`已新增分類「${name}」`);
+    } else if (f.dataset.act === 'addrule') {
+      const item = f.item.value.trim(), amount = Number(f.amount.value), day = Math.min(31, Math.max(1, Math.round(Number(f.day.value))));
+      const category = (f.querySelector('input[name="category"]:checked') || {}).value || '帳單';
+      if (!item || !(amount > 0)) { toast('請填好項目和金額'); return; }
+      const t0 = today();
+      // 從下一個扣款日開始：這個月的日子已經過了，就從下個月開始
+      const thisDue = dueDate(t0.getFullYear(), t0.getMonth(), day);
+      const startYm = ymd(thisDue <= t0 ? new Date(t0.getFullYear(), t0.getMonth() + 1, 1) : t0).slice(0, 7);
+      settings.recurring = [...(settings.recurring || []), { id: uid(), item, amount, category, day, on: true, startYm, lastYm: null }];
+      persist(); renderRulesPanel();
+      toast(`已新增：每月 ${day} 號 ${item} ${money(amount)}`);
     } else if (f.dataset.act === 'saveform') {
       readForm();
       const d = overlay.draft;
@@ -777,7 +949,9 @@
       closeOverlay();
       if (isNew && tab !== 'records') tab = 'home';
       render();
-      toast(`${isNew ? '已記下' : '已更新'}：${rec_.item} ${money(rec_.amount)}`, isNew ? '復原' : null, isNew ? () => { entries = entries.filter((x) => x.id !== rec_.id); persist(); render(); } : null);
+      const st = catBudgetStatus(rec_.category, monthKey(rec_.date));
+      const warn = st ? (st.left < 0 ? `　⚠️ ${rec_.category}已超支 ${money(-st.left)}` : st.pct >= 0.8 ? `　${rec_.category}預算剩 ${money(st.left)}` : '') : '';
+      toast(`${isNew ? '已記下' : '已更新'}：${rec_.item} ${money(rec_.amount)}${warn}`, isNew ? '復原' : null, isNew ? () => { entries = entries.filter((x) => x.id !== rec_.id); persist(); render(); } : null);
     }
   });
 
@@ -786,6 +960,29 @@
     if (el.dataset.act === 'pickdate' && el.value) { rec = { from: el.value, to: el.value, label: '', cat: null, search: '', answer: null }; render(); }
     if (el.dataset.act === 'budget') { settings.budget = Math.max(0, Number(el.value) || 0); persist(); toast('已更新每月預算'); }
     if (el.dataset.act === 'speak') { settings.speakAnswer = el.checked; persist(); }
+    if (el.dataset.act === 'catbudget') {
+      const v = Math.max(0, Number(el.value) || 0);
+      settings.catBudgets = settings.catBudgets || {};
+      if (v) settings.catBudgets[el.dataset.cat] = v; else delete settings.catBudgets[el.dataset.cat];
+      persist(); toast(v ? `${el.dataset.cat}每月預算 ${money(v)}` : `已取消${el.dataset.cat}的預算`);
+    }
+    if (el.dataset.act === 'ruleon') {
+      const r = (settings.recurring || []).find((x) => x.id === el.dataset.id);
+      if (r) { r.on = el.checked; persist(); }
+    }
+    if (el.dataset.act === 'reminder') {
+      settings.reminder.on = el.checked; persist();
+      applyReminder().then((res) => {
+        if (res === 'denied') { settings.reminder.on = false; persist(); toast('沒有通知權限，請到手機設定允許通知'); }
+        else if (res === 'on') toast(`每天 ${settings.reminder.time} 會提醒你記帳`);
+        else if (res === 'off') toast('已關閉每日提醒');
+        render();
+      });
+    }
+    if (el.dataset.act === 'remtime' && el.value) {
+      settings.reminder.time = el.value; persist();
+      applyReminder().then((res) => { if (res === 'on') toast(`提醒時間改為每天 ${el.value}`); });
+    }
   });
 
   /* ================= 小工具 ================= */
@@ -793,10 +990,11 @@
   function toast(msg, actionLabel, action) {
     const sb = document.getElementById('snackbar');
     sb.innerHTML = `<span>${esc(msg)}</span>${actionLabel ? `<button type="button">${esc(actionLabel)}</button>` : ''}`;
-    if (actionLabel) sb.querySelector('button').onclick = () => { sb.classList.remove('show'); action(); };
+    if (actionLabel) sb.querySelector('button').onclick = () => { sb.classList.remove('show'); document.body.classList.remove('snack-open'); action(); };
     sb.classList.add('show');
+    document.body.classList.add('snack-open');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => sb.classList.remove('show'), 4000);
+    toastTimer = setTimeout(() => { sb.classList.remove('show'); document.body.classList.remove('snack-open'); }, 4000);
   }
 
   function exportCsv() {
@@ -828,10 +1026,57 @@
     persist(); render(); toast(`已加入 ${demo.length} 筆範例資料`);
   }
 
+  /* ================= 固定支出：到期自動記帳 ================= */
+  function dueDate(y, m, day) { return new Date(y, m, Math.min(day, new Date(y, m + 1, 0).getDate())); }
+  function runRecurring() {
+    const t0 = today();
+    const made = [];
+    for (const r of settings.recurring || []) {
+      if (!r.on) continue;
+      let [y, m] = (r.lastYm ? r.lastYm : r.startYm).split('-').map(Number);
+      m -= 1;
+      if (r.lastYm) m += 1; // 從上次記過的下一個月開始
+      for (let guard = 0; guard < 24; guard++) {
+        const d = dueDate(y, m, r.day);
+        if (d > t0) break;
+        const ym = ymd(d).slice(0, 7);
+        if (ym >= r.startYm) {
+          const e = { id: uid(), item: r.item, amount: r.amount, category: r.category, date: ymd(d), time: '09:00', said: '', auto: true, ruleId: r.id, createdAt: Date.now() };
+          entries.push(e); made.push(e); r.lastYm = ym;
+        }
+        m += 1; if (m > 11) { m = 0; y += 1; }
+      }
+    }
+    if (made.length) {
+      persist(); render();
+      toast(made.length === 1 ? `已自動記下固定支出：${made[0].item} ${money(made[0].amount)}` : `已自動記下 ${made.length} 筆固定支出`);
+    }
+  }
+
+  /* ================= 每日提醒（APK：本機通知） ================= */
+  function capLN() { return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications; }
+  async function applyReminder() {
+    const LN = capLN();
+    if (!LN) return 'unsupported';
+    try {
+      await LN.cancel({ notifications: [{ id: 1001 }] }).catch(() => {});
+      if (!settings.reminder.on) return 'off';
+      let p = await LN.checkPermissions();
+      if (p.display !== 'granted') p = await LN.requestPermissions();
+      if (p.display !== 'granted') return 'denied';
+      const [hour, minute] = settings.reminder.time.split(':').map(Number);
+      await LN.schedule({ notifications: [{ id: 1001, title: '記帳時間到了 ✏️', body: '今天花了什麼？打開 App 用說的記下來', schedule: { on: { hour, minute }, allowWhileIdle: true } }] });
+      return 'on';
+    } catch (e) { return 'error'; }
+  }
+
   // 測試用：讓自動化測試可以呼叫解析器
-  window.__ledger = { parseEntry, parseQuery, cnToNum, APP_VERSION };
+  window.__ledger = { parseEntry, parseQuery, cnToNum, APP_VERSION, runRecurring };
 
   render();
+  runRecurring();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) runRecurring(); });
+  if (settings.reminder.on) applyReminder();
   if ('serviceWorker' in navigator && /^https:|^http:\/\/(localhost|127\.0\.0\.1)/.test(location.href)) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }

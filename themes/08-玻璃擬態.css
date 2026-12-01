@@ -1,0 +1,13 @@
+/* 玻璃擬態：時尚、夢幻、iOS 感。彩色漸層背景＋半透明毛玻璃卡片 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+:root{--primary:#5B4CF5;--on-primary:#fff;--primary-container:rgba(255,255,255,.6);--on-primary-container:#2A1F8F;--secondary-container:rgba(255,255,255,.65);--on-secondary-container:#2A1F8F;--tertiary-container:rgba(255,255,255,.7);--on-tertiary-container:#2A1F8F;--surface:#EEF0FF;--surface-low:rgba(255,255,255,.45);--surface-container:rgba(255,255,255,.42);--surface-high:rgba(255,255,255,.55);--surface-highest:rgba(255,255,255,.6);--on-surface:#1C1A3A;--on-surface-variant:#4D4A72;--outline:rgba(28,26,58,.3);--outline-variant:rgba(255,255,255,.75)}
+body,.sheet{font-family:'Noto Sans TC',sans-serif;background:#EEF0FF radial-gradient(circle at 8% 8%,#A5B4FC 0,transparent 42%),#EEF0FF;background-image:radial-gradient(circle at 8% 8%,#A5B4FC 0,transparent 42%),radial-gradient(circle at 95% 35%,#F9A8D4 0,transparent 45%),radial-gradient(circle at 25% 92%,#93C5FD 0,transparent 45%);background-attachment:fixed}
+.topbar{background:transparent}
+.card,.list,.stat,.search,.nav,.answer,.transcript{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 32px rgba(31,38,135,.12)}
+.entry{background:rgba(255,255,255,.35)}
+.nav{background:rgba(255,255,255,.55)}
+.field label{background:#EEF0FF;border-radius:4px}
+.fab,.mic-big{background:linear-gradient(135deg,#5B4CF5,#C04CF5);color:#fff}.fab{border-radius:50%}
+.mic-big.listening::before,.mic-big.listening::after{background:#8B5CF6}
+.btn.filled{background:linear-gradient(135deg,#5B4CF5,#8B5CF6)}
+.bar-fill,.progress>i{background:linear-gradient(90deg,#5B4CF5,#C04CF5)}

@@ -1,0 +1,19 @@
+/* 極簡黑白：乾淨俐落、像設計雜誌。黑白＋一個紅色重點、直角、細線 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap');
+:root{--primary:#111;--on-primary:#fff;--primary-container:#111;--on-primary-container:#fff;--secondary-container:#F1F1F1;--on-secondary-container:#111;--tertiary-container:#F4F4F4;--on-tertiary-container:#111;--surface:#fff;--surface-low:#fff;--surface-container:#fff;--surface-high:#F4F4F4;--surface-highest:#EBEBEB;--on-surface:#111;--on-surface-variant:#6B6B6B;--outline:#111;--outline-variant:#E5E5E5;--error:#E5322D}
+body{font-family:'Noto Sans TC',sans-serif}
+.card{border-radius:0;padding:24px 4px;border-bottom:1px solid #111}
+.hero-amount{font-size:58px;font-weight:300;letter-spacing:-2px}
+.progress{height:2px;border-radius:0}.progress>i{background:#E5322D;border-radius:0}
+.btn,.chip,.search,.field input,.answer,.stat,.transcript,.typed input{border-radius:0!important}
+.btn.tonal{background:#fff;border:1px solid #111}
+.list{border-radius:0;gap:0}.entry{background:#fff;border-bottom:1px solid #EBEBEB;padding-left:4px;padding-right:4px}
+.entry .cat-dot{background:#fff;border:1px solid #DDD;filter:grayscale(1)}
+.fab{border-radius:0;background:#E5322D;color:#fff;box-shadow:none}
+.nav{background:#fff;border-top:1px solid #111}.nav .pill{border-radius:0}
+.search{background:#fff;border:1px solid #111}
+.answer{border-left:4px solid #E5322D;background:#F4F4F4}
+.mic-big,.mic-big.listening::before,.mic-big.listening::after{border-radius:0}
+.mic-big{background:#111}
+.stat{border:1px solid #EBEBEB;background:#fff}
+.bar-track{border-radius:0;height:6px}.bar-fill{background:#111;border-radius:0}

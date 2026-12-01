@@ -1,0 +1,15 @@
+/* 和風手帳：文青、手寫筆記本感。米色橫線紙、藍染墨色、紅色印章按鈕 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap');
+:root{--primary:#2E4A7D;--on-primary:#fff;--primary-container:#DCE4F2;--on-primary-container:#13254A;--secondary-container:#EDE6D6;--on-secondary-container:#3A3226;--tertiary-container:#F6E3D9;--on-tertiary-container:#5A2A16;--surface:#F7F3EA;--surface-low:#FBF8F1;--surface-container:#F1EBDD;--surface-high:#E9E1CF;--surface-highest:#DED4BE;--on-surface:#2B2A26;--on-surface-variant:#6E6758;--outline:#A79B82;--outline-variant:#DED4BE;--error:#B33A2A}
+body{font-family:'Noto Serif TC',serif;background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(46,74,125,.07) 31px 32px),#F7F3EA}
+.topbar{background:transparent}.topbar h1{font-weight:700;letter-spacing:.12em}
+.card{background:#FBF8F1;border:1px solid #DED4BE;border-radius:4px;box-shadow:3px 3px 0 #E9E1CF}
+.hero-amount{font-weight:700}
+.list{border-radius:4px;border:1px solid #DED4BE;gap:0}
+.entry{background:#FBF8F1;border-bottom:1px dashed #DED4BE}
+.entry .cat-dot{border-radius:4px;background:#EDE6D6}
+.btn,.chip,.search,.stat,.answer,.field input{border-radius:4px!important}
+.fab,.mic-big{border-radius:50%;background:#B33A2A;color:#fff}
+.mic-big.listening::before,.mic-big.listening::after{background:#B33A2A}
+.answer{background:#F6E3D9;border-left:3px solid #B33A2A}
+.bar-fill{background:#2E4A7D;border-radius:2px}

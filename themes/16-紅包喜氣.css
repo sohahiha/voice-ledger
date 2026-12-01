@@ -1,0 +1,16 @@
+/* 紅包喜氣：喜氣、吉利、台灣味。大紅＋金色，像打開一個紅包 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;700&display=swap');
+:root{--primary:#C8102E;--on-primary:#FFF3D6;--primary-container:#C8102E;--on-primary-container:#FFE29A;--secondary-container:#FBE3D6;--on-secondary-container:#6E0A1A;--tertiary-container:#FFE29A;--on-tertiary-container:#5A1A00;--surface:#FFF8EE;--surface-low:#FFF1E0;--surface-container:#FBE9D6;--surface-high:#F5DCC4;--surface-highest:#EDCDB0;--on-surface:#3A0A10;--on-surface-variant:#7A4A40;--outline:#D4A373;--outline-variant:#EDCDB0}
+body{font-family:'Noto Sans TC',sans-serif}
+.topbar h1,.hero-amount,.voice-prompt h2,.section-title h2{font-family:'Noto Serif TC',serif;font-weight:900}
+.topbar h1{color:#C8102E}
+.card{background:#C8102E radial-gradient(circle at 100% 0,rgba(255,226,154,.25) 0 70px,transparent 71px);color:#FFE29A;border-radius:16px;border:2px solid #E8B04A}
+.card .hero-label,.card .hero-sub,.card .link{color:#FFE29A}
+.card .progress{background:rgba(255,226,154,.3)}.card .progress>i{background:#FFE29A}
+.card .btn.filled{background:#FFE29A;color:#8A0A1E}.card .btn.tonal{background:rgba(255,226,154,.16);color:#FFE29A;border:1px solid #E8B04A}
+.hero-amount{color:#FFE29A}
+.entry .amt{color:#C8102E}
+.fab,.mic-big{background:#C8102E;color:#FFE29A;border:2px solid #E8B04A}.fab{border-radius:50%}
+.mic-big.listening::before,.mic-big.listening::after{background:#C8102E}
+.bar-fill{background:linear-gradient(90deg,#C8102E,#E8B04A)}
+.answer{background:#FFE29A}

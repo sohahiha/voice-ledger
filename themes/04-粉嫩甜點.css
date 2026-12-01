@@ -1,0 +1,13 @@
+/* 粉嫩甜點：甜美、少女、療癒。粉紅＋薰衣草、圓滾滾的字和卡片 */
+@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&display=swap');
+:root{--primary:#E2557E;--on-primary:#fff;--primary-container:#FFD6E3;--on-primary-container:#5A1027;--secondary-container:#E9E0FF;--on-secondary-container:#2E1F5E;--tertiary-container:#D8F3E8;--on-tertiary-container:#0F3D2E;--surface:#FFF7FA;--surface-low:#FFF0F5;--surface-container:#FFE6EF;--surface-high:#FBDDE8;--surface-highest:#F5D0DF;--on-surface:#4A2333;--on-surface-variant:#8E5A6E;--outline:#E3A9BE;--outline-variant:#F5D0DF}
+body{font-family:'Chiron GoRound TC',sans-serif}
+.card{background:linear-gradient(135deg,#FFD6E3,#E9E0FF);border-radius:36px}
+.list{gap:8px;overflow:visible;border-radius:0}
+.entry{border-radius:22px;background:#fff;box-shadow:0 2px 0 #F5D0DF}
+.entry .cat-dot{background:#FFF0F5}
+.fab{border-radius:50%;background:#E2557E;color:#fff}
+.btn{box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.nav{background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -2px 12px rgba(226,85,126,.12)}
+.bar-fill,.progress>i{background:linear-gradient(90deg,#FF9DBB,#B9A3FF)}
+.stat{background:#fff}

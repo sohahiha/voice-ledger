@@ -1,0 +1,19 @@
+/* 收據發票：記帳就像收發票。感熱紙收據、等寬字、鋸齒邊、條碼長條圖、紅色章 */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;700&display=swap');
+:root{--primary:#222;--on-primary:#fff;--primary-container:#222;--on-primary-container:#fff;--secondary-container:#EDEBE6;--on-secondary-container:#222;--tertiary-container:#FFFEFA;--on-tertiary-container:#222;--surface:#D9D6CF;--surface-low:#FFFEFA;--surface-container:#FFFEFA;--surface-high:#EDEBE6;--surface-highest:#DDD9D0;--on-surface:#222;--on-surface-variant:#666;--outline:#222;--outline-variant:#CFCBC2;--error:#C0392B}
+body{font-family:'IBM Plex Mono','Noto Sans TC',monospace}
+.card,.list{--s:10px;background:#FFFEFA;border-radius:0;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--s)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--s)) var(--s) repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--s)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--s)) var(--s) repeat-x}
+.card{text-align:center;padding-bottom:30px}
+.card::before{content:"＊＊＊ 語音記帳 收據 ＊＊＊";display:block;font-size:12px;letter-spacing:.1em;color:#666;border-bottom:1px dashed #CFCBC2;padding-bottom:8px;margin-bottom:10px}
+.hero-amount{font-weight:600}
+.btn-row{justify-content:center}
+.list{gap:0;padding-bottom:12px}.entry{background:transparent;border-bottom:1px dashed #CFCBC2}
+.entry .cat-dot{background:transparent;filter:grayscale(1)}
+.btn,.chip,.search,.stat,.answer,.fab,.mic-big,.transcript,.field input,.typed input,.nav .pill,.progress,.progress>i,.bar-track,.bar-fill{border-radius:0!important}
+.btn.tonal{background:#FFFEFA;border:1px solid #222}
+.fab,.mic-big{background:#C0392B;color:#fff}
+.mic-big.listening::before,.mic-big.listening::after{border-radius:0;background:#C0392B}
+.answer{background:#FFFEFA;border:1px dashed #222}
+.stat,.search{background:#FFFEFA}
+.bar-track{background:#EDEBE6;height:14px}.bar-fill,.progress>i{background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 4px)}
+.nav{background:#FFFEFA;border-top:1px dashed #222}

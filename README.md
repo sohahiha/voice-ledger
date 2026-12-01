@@ -1,6 +1,6 @@
 # 語音記帳（網頁版 / PWA）
 
-目前版本：**v1.1.3**　｜　[更新紀錄](CHANGELOG.md)　｜　[下載 APK](https://github.com/sohahiha/voice-ledger/releases/latest)
+目前版本：**v1.2.0**　｜　[更新紀錄](CHANGELOG.md)　｜　[下載 APK](https://github.com/sohahiha/voice-ledger/releases/latest)
 
 用說的就能記帳，也能用語音查帳。所有資料只存在手機裡，不會上傳。
 

@@ -1,0 +1,16 @@
+/* 終端機：工程師、駭客、復古電腦。黑底綠字、等寬字、虛線框 */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+:root{color-scheme:dark;--surface:#0A0F0A;--surface-low:#0F170F;--surface-container:#0F170F;--surface-high:#152015;--surface-highest:#1E2E1E;--on-surface:#33FF66;--on-surface-variant:#1FA34A;--primary:#33FF66;--on-primary:#0A0F0A;--primary-container:#33FF66;--on-primary-container:#0A0F0A;--secondary-container:#123A1E;--on-secondary-container:#33FF66;--tertiary-container:#2A2A0A;--on-tertiary-container:#FFD23F;--outline:#1FA34A;--outline-variant:#1E2E1E;--error:#FF5555}
+body{font-family:'JetBrains Mono',monospace;text-shadow:0 0 6px rgba(51,255,102,.45)}
+.topbar h1::before{content:"> "}.hero-label::before{content:"$ "}
+.card,.list,.stat,.search,.answer,.transcript{border:1px dashed #1FA34A;border-radius:0!important}
+.card{background:transparent}.hero-amount{font-weight:700}
+.btn,.chip,.field input,.typed input,.nav .pill,.progress,.progress>i,.bar-track,.bar-fill{border-radius:0!important}
+.entry{background:transparent;border-bottom:1px dashed #1E2E1E}
+.entry .cat-dot{background:transparent;border-radius:0;filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(5)}
+.fab,.mic-big{background:#0A0F0A;color:#33FF66;border:2px solid #33FF66;border-radius:0;box-shadow:0 0 14px rgba(51,255,102,.4)}
+.mic-big.listening::before,.mic-big.listening::after{border-radius:0;background:#33FF66}
+.btn.filled{background:#33FF66;color:#0A0F0A;text-shadow:none}
+.bar-track{background:#152015}.bar-fill,.progress>i{background:repeating-linear-gradient(90deg,#33FF66 0 8px,transparent 8px 10px)}
+.nav{background:#0A0F0A;border-top:1px dashed #1FA34A}
+.answer{color:#FFD23F}

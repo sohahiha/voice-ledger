@@ -1,0 +1,14 @@
+/* 復古帳本：老式會計帳簿。淡綠格線紙、打字機數字、紅墨水總額 */
+@import url('https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=IBM+Plex+Mono:wght@500;600&display=swap');
+:root{--surface:#F2F5E8;--surface-low:#FAFCF3;--surface-container:#E8EED8;--surface-high:#DFE7CA;--surface-highest:#D3DDBA;--primary:#1F4E3D;--on-primary:#F2F5E8;--primary-container:#C9D8B6;--on-primary-container:#10291F;--secondary-container:#E4EBD2;--on-secondary-container:#1F3328;--tertiary-container:#F3E1B6;--on-tertiary-container:#3D2C05;--on-surface:#1D2A22;--on-surface-variant:#52604F;--outline:#7E8B74;--outline-variant:#C5D0B0;--error:#B3261E}
+body{font-family:'Cactus Classical Serif',serif}
+.hero-amount,.entry .amt,.stat .v,.bar-row .v,.daynav .label span,.section-title span{font-family:'IBM Plex Mono',monospace}
+.hero-amount{color:#B3261E;font-weight:600}
+.card{border-radius:0;background:#FAFCF3;border:1px solid #9FB585;box-shadow:inset 0 -4px 0 #1F4E3D}
+.list{border-radius:0;gap:0;border:1px solid #9FB585;border-left:4px double #B3261E;background:#FAFCF3}
+.entry{background:transparent;border-bottom:1px solid #C5D0B0}
+.entry .cat-dot{border-radius:2px;background:#E4EBD2}
+.btn,.chip,.search,.stat,.answer,.field input,.transcript{border-radius:2px!important}
+.fab{border-radius:4px}.mic-big{border-radius:8px}.mic-big.listening::before,.mic-big.listening::after{border-radius:8px}
+.nav{border-top:2px solid #1F4E3D}
+.bar-track{border-radius:0}.bar-fill{border-radius:0}

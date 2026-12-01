@@ -1,0 +1,21 @@
+/* 賽博龐克：未來都市、叛逆、強烈。黑底＋螢光黃、切角造型、錯位殘影數字 */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Noto+Sans+TC:wght@500;900&display=swap');
+:root{color-scheme:dark;--surface:#0D0D0D;--surface-low:#151515;--surface-container:#151515;--surface-high:#1F1F1F;--surface-highest:#2A2A2A;--on-surface:#F2F2F2;--on-surface-variant:#9A9A9A;--primary:#FCEE0A;--on-primary:#0D0D0D;--primary-container:#FCEE0A;--on-primary-container:#0D0D0D;--secondary-container:#00F0FF;--on-secondary-container:#0D0D0D;--tertiary-container:#00F0FF;--on-tertiary-container:#0D0D0D;--outline:#FCEE0A;--outline-variant:#2A2A2A}
+body{font-family:'Noto Sans TC',sans-serif}
+.topbar h1{font-weight:900;color:#FCEE0A;letter-spacing:.05em}
+.card{background:#FCEE0A;color:#0D0D0D;border-radius:0;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px))}
+.card .hero-label,.card .hero-sub,.card .link{color:#0D0D0D}
+.card .progress{background:rgba(0,0,0,.2)}.card .progress>i{background:#FF003C}
+.card .btn.filled{background:#0D0D0D;color:#FCEE0A}.card .btn.tonal{background:#00F0FF;color:#0D0D0D}
+.hero-amount,.entry .amt,.stat .v{font-family:'Orbitron','Noto Sans TC',sans-serif;font-weight:900}
+.hero-amount{text-shadow:3px 0 #FF003C,-3px 0 #00F0FF}
+.btn,.chip,.search,.stat,.answer,.transcript,.field input,.typed input,.fab,.mic-big,.entry .cat-dot,.list,.nav .pill,.bar-fill,.bar-track,.progress,.progress>i{border-radius:0!important}
+.btn,.fab{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.mic-big{clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+.fab,.mic-big{background:#FF003C;color:#fff}
+.list{gap:4px;overflow:visible}.entry{background:#151515;border-left:3px solid #FCEE0A}
+.entry .amt{color:#FCEE0A}
+.answer{background:#00F0FF;color:#0D0D0D}
+.bar-fill{background:#FCEE0A}
+.search{border:1px solid #FCEE0A}
+.nav{background:#0D0D0D;border-top:2px solid #FCEE0A}

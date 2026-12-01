@@ -1,0 +1,18 @@
+/* 手繪便利貼：輕鬆、塗鴉、像在筆記本上畫的。手寫字、黃色便利貼、歪歪的手繪框 */
+@import url('https://fonts.googleapis.com/css2?family=Iansui&display=swap');
+:root{--primary:#2B2B2B;--on-primary:#fff;--primary-container:#FFE66D;--on-primary-container:#2B2B2B;--secondary-container:#FFE66D;--on-secondary-container:#2B2B2B;--tertiary-container:#B5EAD7;--on-tertiary-container:#2B2B2B;--surface:#FDFBF6;--surface-low:#fff;--surface-container:#FFF7C2;--surface-high:#F0ECE0;--surface-highest:#E5E0D0;--on-surface:#2B2B2B;--on-surface-variant:#5E5A50;--outline:#2B2B2B;--outline-variant:#D9D3C2}
+body{font-family:'Iansui',cursive;background:#FDFBF6;background-image:radial-gradient(#D9D3C2 1px,transparent 1px);background-size:18px 18px}
+.topbar{background:transparent}
+.card{background:#FFE66D;border-radius:2px 18px 3px 14px/14px 3px 18px 2px;transform:rotate(-1deg);box-shadow:3px 5px 0 rgba(0,0,0,.12)}
+.hero-amount{font-size:46px}
+.list{gap:10px;overflow:visible;border-radius:0}
+.entry{background:#fff;border:2px solid #2B2B2B;border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+.entry:nth-child(odd){transform:rotate(-.5deg)}.entry:nth-child(even){transform:rotate(.6deg)}
+.btn,.chip,.search,.stat,.answer,.transcript,.field input,.typed input{border:2px solid #2B2B2B!important;border-radius:255px 15px 225px 15px/15px 225px 15px 255px!important}
+.btn.tonal,.stat{background:#fff}
+.fab,.mic-big{background:#FF6F59;color:#fff;border:2.5px solid #2B2B2B;border-radius:50% 45% 52% 48%/48% 52% 45% 50%}
+.mic-big.listening::before,.mic-big.listening::after{background:#FF6F59}
+.bar-track{border:2px solid #2B2B2B;height:16px;border-radius:10px}
+.bar-fill{background:repeating-linear-gradient(45deg,#FF6F59 0 6px,#FF8E7A 6px 12px);border-radius:8px}
+.answer{background:#B5EAD7}
+.nav{background:#FDFBF6;border-top:2px solid #2B2B2B}

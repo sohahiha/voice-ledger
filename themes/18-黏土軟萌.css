@@ -1,0 +1,16 @@
+/* 黏土軟萌：軟軟、立體、像捏出來的。柔和光影、凸起的按鈕與卡片 */
+@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&display=swap');
+:root{--primary:#6C63FF;--on-primary:#fff;--primary-container:#E6E3FF;--on-primary-container:#251E8F;--secondary-container:#E3F4FF;--on-secondary-container:#0B3B5C;--tertiary-container:#FFEFD6;--on-tertiary-container:#4A2E00;--surface:#EEF1F7;--surface-low:#EEF1F7;--surface-container:#EEF1F7;--surface-high:#E3E8F0;--surface-highest:#D7DEEA;--on-surface:#2D3047;--on-surface-variant:#6B7090;--outline:#B9C0D4;--outline-variant:#D7DEEA}
+body{font-family:'Chiron GoRound TC',sans-serif}
+.card,.list,.stat,.answer,.transcript,.btn,.fab,.mic-big,.chip,.entry .cat-dot{border:0;box-shadow:8px 8px 16px #C9D0DE,-8px -8px 16px #fff}
+.card{border-radius:32px;background:#EEF1F7}
+.list{border-radius:28px;background:#EEF1F7;padding:6px;overflow:visible}.entry{background:transparent}
+.btn.filled,.fab,.mic-big{background:#6C63FF;color:#fff;box-shadow:6px 6px 14px #C9D0DE,-6px -6px 14px #fff,inset 3px 3px 6px rgba(255,255,255,.35),inset -4px -4px 8px rgba(0,0,0,.18)}
+.btn.tonal,.chip{background:#EEF1F7}
+.chip[aria-pressed="true"]{background:#E6E3FF}
+.fab{border-radius:50%}
+.search,.bar-track,.progress,.field input,.typed input{background:#EEF1F7;border:0!important;box-shadow:inset 4px 4px 8px #C9D0DE,inset -4px -4px 8px #fff}
+.bar-fill,.progress>i{background:#6C63FF}
+.nav{background:#EEF1F7;box-shadow:0 -6px 16px #D7DEEA}
+.entry .cat-dot{background:#EEF1F7}
+.mic-big.listening::before,.mic-big.listening::after{background:#6C63FF}

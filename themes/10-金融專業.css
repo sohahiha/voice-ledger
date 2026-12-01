@@ -1,0 +1,11 @@
+/* 金融專業：穩重、高級、像私人銀行。深海軍藍＋香檳金、襯線數字 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600&family=Noto+Sans+TC:wght@400;500&display=swap');
+:root{color-scheme:dark;--surface:#0E1A2B;--surface-low:#13223A;--surface-container:#172A45;--surface-high:#1D3352;--surface-highest:#26405F;--on-surface:#F1EBDD;--on-surface-variant:#A9B4C4;--primary:#D4AF6A;--on-primary:#1A1406;--primary-container:#D4AF6A;--on-primary-container:#1A1406;--secondary-container:#26405F;--on-secondary-container:#F1EBDD;--tertiary-container:#3A2F17;--on-tertiary-container:#F3DDA9;--outline:#5C6F89;--outline-variant:#26405F;--inverse-primary:#8A6A2A}
+body{font-family:'Noto Sans TC',sans-serif}
+.topbar h1,.hero-amount,.voice-prompt h2,.section-title h2,.daynav .label b,.stat .v{font-family:'Noto Serif TC',serif;letter-spacing:.04em}
+.hero-amount{font-weight:600;color:#F3DDA9}
+.card{background:linear-gradient(160deg,#1D3352,#13223A);border:1px solid #3A4E6B;border-top:2px solid #D4AF6A;border-radius:14px}
+.list{border:1px solid #26405F;border-radius:14px}.entry{background:#13223A}
+.entry .amt{color:#F3DDA9}
+.btn{border-radius:10px}.fab{border-radius:16px}
+.bar-fill{background:linear-gradient(90deg,#B8924F,#E9CF95)}

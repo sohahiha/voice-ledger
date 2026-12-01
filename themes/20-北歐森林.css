@@ -1,0 +1,14 @@
+/* 北歐森林：安靜、自然、留白多。燕麥色、鼠尾草綠、陶土橘 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&display=swap');
+:root{--primary:#4F6F52;--on-primary:#fff;--primary-container:#D7E5D0;--on-primary-container:#1F3322;--secondary-container:#ECE4D9;--on-secondary-container:#3A3328;--tertiary-container:#F2D7C9;--on-tertiary-container:#5A2A16;--surface:#FAF7F2;--surface-low:#F4EFE7;--surface-container:#EFE8DD;--surface-high:#E7DED0;--surface-highest:#DDD2C1;--on-surface:#2F2A24;--on-surface-variant:#7B7266;--outline:#B5AA99;--outline-variant:#E7DED0}
+body{font-family:'Noto Sans TC',sans-serif}
+.topbar h1{font-weight:300;letter-spacing:.08em}
+.hero-amount{font-weight:300;font-size:48px}
+.card{position:relative;overflow:hidden;background:#EFE8DD;border-radius:20px}
+.card>*{position:relative;z-index:1}
+.card::after{content:"";position:absolute;right:-36px;top:-36px;width:130px;height:130px;border-radius:50%;background:#C97B5A;opacity:.18;pointer-events:none}
+.entry .cat-dot{background:#fff}
+.btn.filled{background:#4F6F52}
+.fab,.mic-big{background:#C97B5A;color:#fff}.fab{border-radius:50%}
+.mic-big.listening::before,.mic-big.listening::after{background:#C97B5A}
+.bar-fill{background:#4F6F52}.progress>i{background:#C97B5A}

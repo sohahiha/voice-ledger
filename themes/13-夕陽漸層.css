@@ -1,0 +1,12 @@
+/* 夕陽漸層：熱情、溫暖、有能量。橘→粉→紫的晚霞漸層 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+:root{--primary:#E8590C;--on-primary:#fff;--primary-container:#FFE3D3;--on-primary-container:#4A1A00;--secondary-container:#FFE8EE;--on-secondary-container:#5A1030;--tertiary-container:#FFF1C9;--on-tertiary-container:#4A3500;--surface:#FFF9F5;--surface-low:#FFF3EC;--surface-container:#FFEDE3;--surface-high:#FFE2D3;--surface-highest:#F9D5C3;--on-surface:#2B1A14;--on-surface-variant:#7A5A4C;--outline:#D9A58E;--outline-variant:#F9D5C3}
+body{font-family:'Noto Sans TC',sans-serif}
+.card{background:linear-gradient(135deg,#FF9A3C 0%,#FF5E62 55%,#8E44AD 100%);color:#fff;border-radius:28px}
+.card .hero-label,.card .hero-sub,.card .link{color:rgba(255,255,255,.92)}
+.card .progress{background:rgba(255,255,255,.3)}.card .progress>i{background:#fff}
+.card .btn.filled{background:#fff;color:#E8590C}.card .btn.tonal{background:rgba(255,255,255,.22);color:#fff}
+.hero-amount{font-weight:900}
+.fab,.mic-big{background:linear-gradient(135deg,#FF9A3C,#FF5E62);color:#fff}.fab{border-radius:50%}
+.mic-big.listening::before,.mic-big.listening::after{background:#FF7A4D}
+.bar-fill{background:linear-gradient(90deg,#FF9A3C,#FF5E62,#8E44AD)}

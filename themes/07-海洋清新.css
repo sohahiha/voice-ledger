@@ -1,0 +1,13 @@
+/* 海洋清新：清爽、明亮、有活力。海藍漸層卡片、珊瑚橘麥克風 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+:root{--primary:#0077B6;--on-primary:#fff;--primary-container:#CDEBFF;--on-primary-container:#002A44;--secondary-container:#D6F3F2;--on-secondary-container:#003735;--tertiary-container:#FFE7C2;--on-tertiary-container:#3D2400;--surface:#F4FAFD;--surface-low:#EEF7FB;--surface-container:#E3F1F8;--surface-high:#D8EBF4;--surface-highest:#CCE3EE;--on-surface:#0D2533;--on-surface-variant:#4A6676;--outline:#7FA3B6;--outline-variant:#CCE3EE}
+body{font-family:'Noto Sans TC',sans-serif}
+.card{position:relative;overflow:hidden;background:linear-gradient(135deg,#0077B6 0%,#00B4D8 60%,#48CAE4 100%);color:#fff;border-radius:28px}
+.card>*{position:relative;z-index:1}
+.card::after{content:"";position:absolute;left:-15%;right:-15%;bottom:-60px;height:110px;background:rgba(255,255,255,.14);border-radius:50%;pointer-events:none}
+.card .hero-label,.card .hero-sub,.card .link{color:rgba(255,255,255,.92)}
+.card .progress{background:rgba(255,255,255,.3)}.card .progress>i{background:#fff}
+.card .btn.filled{background:#fff;color:#0077B6}.card .btn.tonal{background:rgba(255,255,255,.22);color:#fff}
+.fab,.mic-big{background:#FF8A5B;color:#fff}.fab{border-radius:50%}
+.mic-big.listening::before,.mic-big.listening::after{background:#FF8A5B}
+.bar-fill{background:linear-gradient(90deg,#0077B6,#48CAE4)}

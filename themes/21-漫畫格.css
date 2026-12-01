@@ -1,0 +1,16 @@
+/* 漫畫格：熱血、有趣、像翻漫畫。網點、粗黑框、對話框答案、爆炸字金額 */
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+TC:wght@500;900&display=swap');
+:root{--primary:#111;--on-primary:#fff;--primary-container:#E63946;--on-primary-container:#fff;--secondary-container:#FFF3B0;--on-secondary-container:#111;--tertiary-container:#fff;--on-tertiary-container:#111;--surface:#fff;--surface-low:#fff;--surface-container:#fff;--surface-high:#F2F2F2;--surface-highest:#E0E0E0;--on-surface:#111;--on-surface-variant:#333;--outline:#111;--outline-variant:#111}
+body{font-family:'Noto Sans TC',sans-serif;background:#fff radial-gradient(#DADADA 1.2px,transparent 1.3px) 0 0/10px 10px}
+.topbar{background:#fff;border-bottom:4px solid #111}.topbar h1{font-weight:900;font-style:italic}
+.card{background:#FFF3B0 radial-gradient(rgba(230,57,70,.3) 1.5px,transparent 1.6px) 0 0/8px 8px;border:4px solid #111;border-radius:4px;transform:rotate(-.6deg)}
+.hero-amount{font-family:'Bangers','Noto Sans TC',sans-serif;font-size:54px;letter-spacing:1px;color:#E63946;-webkit-text-stroke:1.5px #111;text-shadow:3px 3px 0 #111}
+.list{border:4px solid #111;border-radius:4px;gap:0}.entry{background:#fff;border-bottom:2px solid #111}
+.btn,.chip,.search,.stat,.transcript,.field input,.typed input{border:3px solid #111!important;border-radius:4px!important}
+.btn.filled{background:#E63946}.btn.tonal{background:#fff}
+.answer{position:relative;background:#fff;border:3px solid #111;border-radius:24px;margin-bottom:24px}
+.answer::after{content:"";position:absolute;left:28px;bottom:-13px;width:22px;height:22px;background:#fff;border-right:3px solid #111;border-bottom:3px solid #111;transform:rotate(45deg)}
+.fab,.mic-big{background:#E63946;color:#fff;border:4px solid #111;box-shadow:4px 4px 0 #111}.fab{border-radius:50%}
+.mic-big.listening::before,.mic-big.listening::after{background:#E63946}
+.bar-track{border:3px solid #111;border-radius:0;height:18px}.bar-fill{background:#E63946 radial-gradient(rgba(0,0,0,.25) 1.4px,transparent 1.5px) 0 0/6px 6px;border-radius:0}
+.nav{background:#fff;border-top:4px solid #111}

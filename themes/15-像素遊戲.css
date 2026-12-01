@@ -1,0 +1,18 @@
+/* 像素遊戲：懷舊電玩、8-bit。像素字、方塊邊框、遊戲配色 */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&display=swap');
+:root{color-scheme:dark;--primary:#A7F070;--on-primary:#1A1C2C;--primary-container:#B13E53;--on-primary-container:#fff;--secondary-container:#38B764;--on-secondary-container:#1A1C2C;--tertiary-container:#29366F;--on-tertiary-container:#73EFF7;--surface:#1A1C2C;--surface-low:#333C57;--surface-container:#29366F;--surface-high:#333C57;--surface-highest:#566C86;--on-surface:#F4F4F4;--on-surface-variant:#94B0C2;--outline:#94B0C2;--outline-variant:#566C86}
+body{font-family:'DotGothic16',monospace}
+.hero-amount,.entry .amt,.stat .v,.bar-row .v{font-family:'Press Start 2P','DotGothic16',monospace}
+.hero-amount{font-size:26px;line-height:1.7;color:#FFCD75}
+.entry .amt{font-size:11px;color:#A7F070}.stat .v{font-size:14px;line-height:1.8}.bar-row .v{font-size:11px}
+.card,.btn,.fab,.mic-big,.search,.answer,.stat,.chip,.entry .cat-dot,.field input,.typed input,.transcript,.list,.progress,.progress>i,.bar-track,.bar-fill,.nav .pill{border-radius:0!important}
+.card,.btn,.fab,.search,.answer,.stat,.transcript{box-shadow:0 -4px 0 0 #F4F4F4,0 4px 0 0 #F4F4F4,-4px 0 0 0 #F4F4F4,4px 0 0 0 #F4F4F4;margin-left:4px;margin-right:4px}
+.card{background:#29366F}
+.list{gap:4px;overflow:visible}.entry{background:#333C57}
+.btn.filled{background:#B13E53;color:#fff}.btn.tonal{background:#38B764;color:#1A1C2C}
+.fab,.mic-big{background:#B13E53;color:#fff}
+.mic-big.listening::before,.mic-big.listening::after{border-radius:0;background:#B13E53}
+.bar-track{height:14px}.bar-fill{background:repeating-linear-gradient(90deg,#A7F070 0 10px,#38B764 10px 12px)}
+.progress{height:10px}.progress>i{background:#A7F070}
+.nav{background:#333C57;border-top:4px solid #F4F4F4}
+.answer{background:#FFCD75;color:#1A1C2C}

@@ -1,0 +1,17 @@
+/* 新野獸派：大膽、好玩、有個性。粗黑框、錯位陰影、高飽和色塊 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap');
+:root{--primary:#111;--on-primary:#fff;--primary-container:#FFD93D;--on-primary-container:#111;--secondary-container:#7DF9C2;--on-secondary-container:#111;--tertiary-container:#7DF9C2;--on-tertiary-container:#111;--surface:#FFF8E7;--surface-low:#fff;--surface-container:#fff;--surface-high:#fff;--surface-highest:#EEE;--on-surface:#111;--on-surface-variant:#333;--outline:#111;--outline-variant:#111}
+body{font-family:'Noto Sans TC',sans-serif}
+.topbar h1,.hero-amount,.section-title h2,.voice-prompt h2{font-weight:900}
+.card,.list,.stat,.search,.answer,.transcript,.chip,.btn,.fab,.mic-big,.field input,.typed input{border:3px solid #111!important;box-shadow:4px 4px 0 #111}
+.card{background:#FFD93D;border-radius:10px}
+.list{border-radius:10px;gap:0}.entry{background:#fff;border-bottom:3px solid #111}.entry:last-child{border-bottom:0}
+.entry .cat-dot{border:2px solid #111;background:#FFF8E7}
+.btn{border-radius:10px}.btn.filled{background:#4D96FF;color:#fff}.btn.tonal{background:#fff;color:#111}
+.fab{background:#FF6B6B;color:#111;border-radius:12px}
+.mic-big{background:#FF6B6B;color:#111}.mic-big.listening::before,.mic-big.listening::after{background:#FF6B6B}
+.chip[aria-pressed="true"]{background:#FFD93D}
+.nav{background:#fff;border-top:3px solid #111}
+.nav button[aria-current="page"] .pill{background:#FFD93D;border:2px solid #111}
+.bar-track{border:3px solid #111;border-radius:0;height:18px}.bar-fill{background:#4D96FF;border-radius:0}
+.progress{border:2px solid #111;height:12px;border-radius:0}.progress>i{background:#111;border-radius:0}

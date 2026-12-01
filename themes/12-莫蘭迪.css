@@ -1,0 +1,10 @@
+/* 莫蘭迪：低彩度、溫柔、有質感。灰粉、灰綠、霧感色，楷書字體 */
+@import url('https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap');
+:root{--primary:#7D8F82;--on-primary:#fff;--primary-container:#D9C9C3;--on-primary-container:#4A3B36;--secondary-container:#E3DCD5;--on-secondary-container:#4A433D;--tertiary-container:#E8D9C7;--on-tertiary-container:#4A3B2A;--surface:#F3EFEA;--surface-low:#EEE8E2;--surface-container:#E7E0D8;--surface-high:#DED5CC;--surface-highest:#D3C9BF;--on-surface:#4A4540;--on-surface-variant:#8A817A;--outline:#B5ABA2;--outline-variant:#DED5CC}
+body{font-family:'LXGW WenKai TC',serif}
+.card{background:linear-gradient(160deg,#D9C9C3,#C8CFC6);border-radius:24px}
+.hero-amount{font-weight:700}
+.entry .cat-dot{background:#F3EFEA}
+.fab,.mic-big{background:#A38F8A;color:#fff}.fab{border-radius:50%}
+.mic-big.listening::before,.mic-big.listening::after{background:#A38F8A}
+.progress>i{background:#A38F8A}.bar-fill{background:#9AA79C}

@@ -1,0 +1,15 @@
+/* 抹茶和菓子：清新、雅緻、日式甜點。抹茶綠、米白、紅豆色按鈕、宋體字 */
+@import url('https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@400;700&display=swap');
+:root{--primary:#5B7A3A;--on-primary:#FBF8EE;--primary-container:#DCE8C8;--on-primary-container:#24361A;--secondary-container:#EFE6D2;--on-secondary-container:#3E3426;--tertiary-container:#F1D6D6;--on-tertiary-container:#5A1F24;--surface:#FBF8EE;--surface-low:#F6F1E3;--surface-container:#EFE9D8;--surface-high:#E6DEC9;--surface-highest:#DAD0B8;--on-surface:#2E3324;--on-surface-variant:#6E7260;--outline:#A9A88E;--outline-variant:#E6DEC9}
+body{font-family:'Chiron Sung HK',serif}
+.topbar h1{font-weight:700}
+.card{background:linear-gradient(170deg,#9DB86A,#6F8F45);color:#FBF8EE;border-radius:32px}
+.card .hero-label,.card .hero-sub,.card .link{color:rgba(251,248,238,.92)}
+.card .progress{background:rgba(251,248,238,.3)}.card .progress>i{background:#FBF8EE}
+.card .btn.filled{background:#FBF8EE;color:#5B7A3A}.card .btn.tonal{background:rgba(251,248,238,.2);color:#FBF8EE}
+.list{border-radius:24px}
+.entry .cat-dot{background:#F1D6D6}
+.fab,.mic-big{background:#7A3E48;color:#FBF8EE}.fab{border-radius:50%}
+.mic-big.listening::before,.mic-big.listening::after{background:#7A3E48}
+.bar-fill{background:#6F8F45}
+.answer{background:#F1D6D6}

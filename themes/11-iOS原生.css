@@ -1,0 +1,17 @@
+/* iOS 原生：像 iPhone 內建 App。灰底白色分組清單、藍色重點、紅色錄音鍵 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap');
+:root{--primary:#007AFF;--on-primary:#fff;--primary-container:#007AFF;--on-primary-container:#fff;--secondary-container:#E5F0FF;--on-secondary-container:#0040A0;--tertiary-container:#FFF4D6;--on-tertiary-container:#3D2C05;--surface:#F2F2F7;--surface-low:#fff;--surface-container:#fff;--surface-high:#E5E5EA;--surface-highest:#D1D1D6;--on-surface:#000;--on-surface-variant:#8E8E93;--outline:#C7C7CC;--outline-variant:#E5E5EA;--error:#FF3B30}
+body{font-family:-apple-system,'Noto Sans TC',sans-serif}
+.topbar h1{font-size:30px;font-weight:700}
+.card,.list,.stat,.answer{border-radius:12px}
+.card{background:#fff}
+.list{gap:0}.entry{background:#fff;border-bottom:.5px solid #E5E5EA}
+.entry .cat-dot{border-radius:9px;background:#F2F2F7}
+.btn{border-radius:12px}.chip{border-radius:8px}
+.fab{border-radius:50%;background:#007AFF;color:#fff}
+.nav{background:rgba(249,249,249,.94);border-top:.5px solid #C7C7CC}
+.nav .pill,.nav button[aria-current="page"] .pill{background:transparent!important}
+.nav button[aria-current="page"],.nav button[aria-current="page"] .pill{color:#007AFF}
+.search{border-radius:10px;background:#E5E5EA}
+.progress>i{background:#34C759}.bar-fill{background:#007AFF}
+.mic-big{background:#FF3B30}.mic-big.listening::before,.mic-big.listening::after{background:#FF3B30}

@@ -1,0 +1,11 @@
+/* 奶茶暖棕：溫暖、可愛、日常感。圓體字、奶茶色、大圓角 */
+@import url('https://fonts.googleapis.com/css2?family=Huninn&display=swap');
+:root{--primary:#8B5E3C;--on-primary:#fff;--primary-container:#F3D9C1;--on-primary-container:#3B2314;--secondary-container:#EFE2D3;--on-secondary-container:#3B2A1E;--tertiary-container:#FBE3A6;--on-tertiary-container:#3D2C05;--surface:#FBF6EF;--surface-low:#F6EEE4;--surface-container:#F1E6D8;--surface-high:#EADCCB;--surface-highest:#E2D2BF;--on-surface:#3B2A1E;--on-surface-variant:#7A6352;--outline:#B89F8A;--outline-variant:#E2D2BF}
+body{font-family:'Huninn',sans-serif}
+.card{border-radius:32px;background:linear-gradient(160deg,#F3D9C1,#EADCCB)}
+.hero-amount{font-weight:400;font-size:44px}
+.list{border-radius:28px}
+.entry .cat-dot{background:#fff}
+.fab{border-radius:50%;background:var(--primary);color:#fff}
+.mic-big{background:#8B5E3C}
+.bar-fill{background:#B07A52}
