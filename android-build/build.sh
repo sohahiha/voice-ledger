@@ -37,12 +37,31 @@ RES=android/app/src/main/res
 rm -rf "$RES/mipmap-anydpi-v26"
 cp -r "$ROOT/android-build/res/." "$RES/"
 
-# 固定的簽章（之後的新版才能覆蓋安裝舊版）
-mkdir -p "$HOME/.android"
-cp "$ROOT/android-build/debug.keystore" "$HOME/.android/debug.keystore"
+# 固定的簽章（之後的新版才能覆蓋安裝舊版）：直接寫進 build.gradle，不依賴主機的預設位置
+KS="$ROOT/android-build/debug.keystore"
+python3 - "$KS" <<'PY'
+import re, sys
+p = 'android/app/build.gradle'
+s = open(p).read()
+block = f"""android {{
+    signingConfigs {{
+        debug {{
+            storeFile file("{sys.argv[1]}")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }}
+    }}
+"""
+s = re.sub(r'^android \{\n', block, s, count=1, flags=re.M)
+open(p, 'w').write(s)
+PY
+grep -n "storeFile" android/app/build.gradle
 
 cd android
 chmod +x gradlew
 ./gradlew assembleDebug --no-daemon --stacktrace
 cp app/build/outputs/apk/debug/app-debug.apk "$ROOT/voice-ledger.apk"
 ls -la "$ROOT/voice-ledger.apk"
+# 確認簽章是固定的那把
+keytool -printcert -jarfile "$ROOT/voice-ledger.apk" | grep SHA256
