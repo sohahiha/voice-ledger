@@ -32,13 +32,26 @@ jobs:
           name: voice-ledger-apk
           path: voice-ledger.apk
 
+      - name: 讀取版本與更新紀錄
+        id: ver
+        run: |
+          V="$(tr -d ' \n' < VERSION)"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          {
+            echo "## 這一版更新"
+            awk -v v="## v$V" 'index($0, v)==1 {f=1; next} /^## v/ {f=0} f' CHANGELOG.md
+            echo
+            echo "## 安裝方式"
+            echo "用 Android 手機點下面的 **voice-ledger.apk** 下載安裝。"
+            echo "第一次安裝時，手機會問是否允許「安裝不明來源的應用程式」，選允許即可。已經裝過舊版的話，直接安裝就會更新，資料會保留。"
+          } > release-notes.md
+          cat release-notes.md
+
       - name: 發布到 Releases（手機可直接下載）
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: 語音記帳 v1.0.${{ github.run_number }}
-          body: |
-            手機下載：點下面的 voice-ledger.apk 安裝。
-            第一次安裝時，手機會問是否允許「安裝不明來源的應用程式」，選允許即可。
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: 語音記帳 v${{ steps.ver.outputs.version }}
+          body_path: release-notes.md
           files: voice-ledger.apk
           make_latest: true

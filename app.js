@@ -2,6 +2,32 @@
 (() => {
   'use strict';
 
+  /* ================= 版本與更新紀錄 ================= */
+  const APP_VERSION = '1.1.3';
+  const CHANGELOG = [
+    { v: '1.1.3', date: '2026-12-01', items: [
+      '用語音查詢指定日期的消費：說「11月29號花了多少」「我在11月29號的消費多少」，直接跳到那天的紀錄並說出總金額',
+      '支援更多說法：國字日期（十一月二十九號）、「上個月29號」「這個月1號」「上禮拜三」',
+      '只說日期也能查：「11月29號」「11月29號的消費」「那天買了什麼」',
+      '新增「更新紀錄」頁面（設定 → 更新紀錄）',
+      '統一版本號為 1.1.3',
+    ] },
+    { v: '1.0.2', date: '2026-12-01', items: [
+      'Android APK 改用固定簽章，之後的新版可以直接覆蓋安裝，記帳資料不會不見',
+    ] },
+    { v: '1.0.1', date: '2026-12-01', items: [
+      '第一版 Android APK',
+      'APK 使用手機內建的語音辨識，等整句說完再整理',
+    ] },
+    { v: '1.0.0', date: '2026-12-01', items: [
+      '語音記帳：說「午餐牛肉麵 150 元」自動整理出項目、金額、分類、日期、時間',
+      '語音查帳：「昨天花了多少？」「這個月餐飲花多少？」',
+      '每日紀錄、月曆選日期、關鍵字搜尋',
+      '統計：每月總支出、預算、各分類比例',
+      '編輯／刪除（可復原）、每月預算、匯出 CSV、深色模式、離線使用',
+    ] },
+  ];
+
   /* ================= 資料 ================= */
   const KEY = 'voiceLedger.entries.v1';
   const SKEY = 'voiceLedger.settings.v1';
@@ -87,6 +113,10 @@
       [/前天/, () => addDays(t0, -2)],
       [/昨天|昨日|昨晚|昨天晚上/, () => addDays(t0, -1)],
       [/今天|今日|今晚|今早/, () => t0],
+      [new RegExp(`(上上個?月|上個?月|這個?月|这个?月|本月)${DAYNUM}[日號号]?`), (m) => {
+        const off = /上上/.test(m[1]) ? -2 : /上/.test(m[1]) ? -1 : 0;
+        return new Date(t0.getFullYear(), t0.getMonth() + off, numOf(m[2]));
+      }],
       [new RegExp(`(\\d{4})[/\\-年](\\d{1,2})[/\\-月](\\d{1,2})[日號号]?`), (m) => new Date(+m[1], +m[2] - 1, +m[3])],
       [new RegExp(`${DAYNUM}月${DAYNUM}[日號号]?`), (m) => {
         const mo = numOf(m[1]), da = numOf(m[2]);
@@ -189,13 +219,18 @@
   /** 判斷是不是「查詢」，是的話回傳查詢條件 */
   function parseQuery(text) {
     const t = text.replace(/\s+/g, '');
-    const asks = /(多少|幾塊|幾元|多少錢|查詢|查一下|查|總共|統計|花了哪些|花在哪|紀錄|記錄|明細)/.test(t);
+    const { date: day, rest } = extractDate(t);
+    const amount = extractAmount(rest).amount;
+    // 只說了日期、沒有金額也沒有其他項目（「11月29號」「11月29號的消費」「那天買了什麼」）也當成查詢
+    const leftover = rest.replace(/(我|在|的|那天|當天|這天|那一天|消費|花費|花了|花|支出|開銷|買了|買|什麼|哪些|東西|紀錄|記錄|明細|錢|呢|嗎|有|多少|查詢|查一下|查|看看|看|幫我|一下|總共|了)/g, '').replace(/[？?！!。，,、\s]/g, '');
+    const asks = /(多少|幾塊|幾元|查詢|查|總共|統計|哪些|什麼|花在哪|紀錄|記錄|明細|消費|支出|開銷)/.test(t) || (day && amount == null && !leftover);
     if (!asks) return null;
-    if (/\d+\s*(元|塊)|[一二兩三四五六七八九十百千]+\s*(元|塊)(?!.*多少)/.test(t) && !/多少|幾/.test(t)) return null;
+    if (amount != null && !/多少|幾/.test(t)) return null; // 有金額就是記帳，例如「早餐總共 85 元」
     const t0 = today();
     let range = null;
     const R = (from, to, label) => ({ from: ymd(from), to: ymd(to), label });
-    if (/上上(個)?(週|周|禮拜|星期)(?![一二三四五六日天])/.test(t)) { const s = addDays(weekStart(t0), -14); range = R(s, addDays(s, 6), '上上週'); }
+    if (day) range = { ...R(day, day, dayLabel(ymd(day))), day: true };
+    else if (/上上(個)?(週|周|禮拜|星期)(?![一二三四五六日天])/.test(t)) { const s = addDays(weekStart(t0), -14); range = R(s, addDays(s, 6), '上上週'); }
     else if (/上(個)?(週|周|禮拜|星期)(?![一二三四五六日天])/.test(t)) { const s = addDays(weekStart(t0), -7); range = R(s, addDays(s, 6), '上週'); }
     else if (/(這|这|本)(個)?(週|周|禮拜|星期)(?![一二三四五六日天])/.test(t)) range = R(weekStart(t0), t0, '本週');
     else if (/上(個)?月/.test(t)) { const s = new Date(t0.getFullYear(), t0.getMonth() - 1, 1); range = R(s, monthEnd(s), `${s.getMonth() + 1} 月`); }
@@ -205,13 +240,11 @@
     else if (/最近(三十|30)天|最近一個月/.test(t)) range = R(addDays(t0, -29), t0, '最近 30 天');
     else {
       const mo = t.match(new RegExp(`${DAYNUM}月(?!${DAYNUM}[日號号]?)`));
-      const { date } = extractDate(t);
-      if (date) range = { ...R(date, date, dayLabel(ymd(date))), day: true };
-      else if (mo) { const m = numOf(mo[1]); let s = new Date(t0.getFullYear(), m - 1, 1); if (s > t0) s = new Date(t0.getFullYear() - 1, m - 1, 1); range = R(s, monthEnd(s), `${m} 月`); }
+      if (mo) { const m = numOf(mo[1]); let s = new Date(t0.getFullYear(), m - 1, 1); if (s > t0) s = new Date(t0.getFullYear() - 1, m - 1, 1); range = R(s, monthEnd(s), `${m} 月`); }
       else range = { ...R(t0, t0, dayLabel(ymd(t0))), day: true };
     }
     const cat = (() => {
-      const g = guessCategory(t.replace(/花|多少|錢|查/g, ''));
+      const g = guessCategory(t.replace(/花|多少|錢|查|買了|買|什麼|哪些|東西|消費|吃了|吃|喝了|喝/g, ''));
       return g && g !== '其他' ? g : null;
     })();
     return { ...range, cat, question: text.trim() };
@@ -527,7 +560,10 @@
           <button class="setting" style="border:0;text-align:left" data-act="demo"><span class="main"><span class="k">載入範例資料</span><br><span class="d">加入最近幾天的示範紀錄，方便試用</span></span></button>
           <button class="setting" style="border:0;text-align:left;color:var(--error)" data-act="wipe"><span class="main"><span class="k">清除所有資料</span><br><span class="d">刪除後無法復原</span></span></button>
         </div>
-        <p class="hint" style="text-align:center">語音記帳 v1.0</p>
+        <div class="group">
+          <button class="setting" style="border:0;text-align:left" data-act="changelog"><span class="main"><span class="k">更新紀錄</span><br><span class="d">目前版本 v${APP_VERSION}</span></span>${ic('right')}</button>
+        </div>
+        <p class="hint" style="text-align:center">語音記帳 v${APP_VERSION}</p>
       </div>`;
   }
 
@@ -555,7 +591,7 @@
   function renderOverlay() {
     if (!overlay) { $ov.innerHTML = ''; document.body.style.overflow = ''; return; }
     document.body.style.overflow = 'hidden';
-    if (overlay.type === 'voice') renderVoice(); else renderConfirm();
+    if (overlay.type === 'voice') renderVoice(); else if (overlay.type === 'changelog') renderChangelog(); else renderConfirm();
   }
 
   function renderVoice() {
@@ -618,6 +654,17 @@
     if (overlay) closeOverlay();
     render();
     say(a.replace('NT$ ', '').replace(/（(\d+) 筆）/, '，共 $1 筆'));
+  }
+
+  function renderChangelog() {
+    $ov.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="更新紀錄"><div class="sheet-inner">
+      <header class="topbar with-back"><button class="icon-btn" data-act="close" aria-label="返回">${ic('back')}</button><h1>更新紀錄</h1></header>
+      <div class="body">
+        ${CHANGELOG.map((r, i) => `<section class="release">
+          <div class="release-head"><b>v${esc(r.v)}</b>${i === 0 ? '<span class="badge">目前版本</span>' : ''}<span class="release-date num">${esc(r.date)}</span></div>
+          <ul>${r.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        </section>`).join('')}
+      </div></div></div>`;
   }
 
   function renderConfirm() {
@@ -691,6 +738,7 @@
         tab = 'records'; render(); window.scrollTo(0, 0); break;
       }
       case 'export': exportCsv(); break;
+      case 'changelog': openOverlay({ type: 'changelog' }); break;
       case 'demo': loadDemo(); break;
       case 'wipe': {
         if (!entries.length) { toast('目前沒有資料'); break; }
@@ -781,7 +829,7 @@
   }
 
   // 測試用：讓自動化測試可以呼叫解析器
-  window.__ledger = { parseEntry, parseQuery, cnToNum };
+  window.__ledger = { parseEntry, parseQuery, cnToNum, APP_VERSION };
 
   render();
   if ('serviceWorker' in navigator && /^https:|^http:\/\/(localhost|127\.0\.0\.1)/.test(location.href)) {

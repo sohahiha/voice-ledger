@@ -1,5 +1,5 @@
 // 離線快取：App 本體存在手機裡，沒網路也能打開記帳（語音辨識仍可能需要網路）
-const CACHE = 'voice-ledger-v1';
+const CACHE = 'voice-ledger-v1.1.3';
 const ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 self.addEventListener('install', (e) => {

@@ -320,3 +320,14 @@ button { cursor: pointer; }
 .snackbar button { border: 0; background: transparent; color: var(--inverse-primary); font-weight: 700; padding: 8px 12px; }
 
 button.bar-row:focus-visible, .entry:focus-visible, .chip:focus-visible, .btn:focus-visible, .icon-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* 更新紀錄 */
+.release { padding: 16px 0; border-bottom: 1px solid var(--outline-variant); }
+.release:last-child { border-bottom: 0; }
+.release-head { display: flex; align-items: center; gap: 8px; }
+.release-head b { font-size: 20px; }
+.badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 8px; background: var(--primary-container); color: var(--on-primary-container); }
+.release-date { margin-left: auto; font-size: 13px; color: var(--on-surface-variant); }
+.release ul { margin: 8px 0 0; padding-left: 20px; }
+.release li { margin: 4px 0; }
+.setting svg { width: 24px; height: 24px; color: var(--on-surface-variant); flex: none; }

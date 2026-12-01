@@ -4,6 +4,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 B="${RUNNER_TEMP:-/tmp}/voice-ledger-android"
 VERSION_CODE="${GITHUB_RUN_NUMBER:-1}"
+VERSION_NAME="$(tr -d ' \n' < "$ROOT/VERSION")"
+# app.js 裡顯示的版本要跟 VERSION 檔一致
+grep -q "APP_VERSION = '${VERSION_NAME}'" "$ROOT/app.js" || { echo "app.js 的 APP_VERSION 跟 VERSION（${VERSION_NAME}）不一致"; exit 1; }
 
 rm -rf "$B" && mkdir -p "$B/www"
 cp "$ROOT"/{index.html,app.js,style.css,manifest.webmanifest,sw.js} "$B/www/"
@@ -29,8 +32,8 @@ JSON
 npx cap add android
 npx cap sync android
 
-# 版本號：每次編譯 +1，新版可以直接覆蓋安裝
-sed -i -E "s/versionCode [0-9]+/versionCode ${VERSION_CODE}/; s/versionName \"[^\"]*\"/versionName \"1.0.${VERSION_CODE}\"/" android/app/build.gradle
+# 版本號：versionName 用 VERSION 檔；versionCode 每次編譯 +1，新版才能覆蓋安裝
+sed -i -E "s/versionCode [0-9]+/versionCode ${VERSION_CODE}/; s/versionName \"[^\"]*\"/versionName \"${VERSION_NAME}\"/" android/app/build.gradle
 
 # App 圖示
 RES=android/app/src/main/res
